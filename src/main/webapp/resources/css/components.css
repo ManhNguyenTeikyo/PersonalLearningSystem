@@ -1,0 +1,1886 @@
+@charset "UTF-8";
+
+/* ==========================================
+   COMPONENTS.CSS
+   Part 1
+   Buttons / Cards / Badges / Chips / Divider
+========================================== */
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.btn{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    min-width:120px;
+    height:var(--button-height);
+    padding:0 24px;
+    border:none;
+    border-radius:var(--radius-medium);
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:var(--transition-fast);
+    user-select:none;
+}
+
+.btn:disabled{
+    background:var(--disabled-color);
+    color:#FFFFFF;
+    cursor:not-allowed;
+}
+
+/* ---------- Primary ---------- */
+.btn-primary{
+    background:var(--primary-color);
+    color:#FFFFFF;
+}
+
+.btn-primary:hover{
+    background:var(--primary-hover);
+}
+
+/* ---------- Secondary ---------- */
+
+.btn-secondary{
+    background:var(--secondary-color);
+    color:#FFFFFF;
+}
+
+.btn-secondary:hover{
+    filter:brightness(.95);
+}
+
+/* ---------- Danger ---------- */
+
+.btn-danger{
+    background:var(--danger-color);
+    color:#FFFFFF;
+}
+
+.btn-danger:hover{
+    filter:brightness(.95);
+}
+
+/* ---------- Outline ---------- */
+
+.btn-outline{
+    background:#FFFFFF;
+    color:var(--primary-color);
+    border:2px solid var(--primary-color);
+}
+
+.btn-outline:hover{
+    background:var(--primary-color);
+    color:#FFFFFF;
+}
+
+/* ---------- Ghost ---------- */
+
+.btn-ghost{
+    background:transparent;
+    color:var(--primary-color);
+}
+
+.btn-ghost:hover{
+    background:#EEF2FF;
+}
+
+/* ---------- Block ---------- */
+
+.btn-block{
+    width:100%;
+}
+
+/* ---------- Small ---------- */
+
+.btn-small{
+    height:42px;
+    padding:0 16px;
+    font-size:14px;
+}
+
+/* ---------- Large ---------- */
+
+.btn-large{
+    height:64px;
+    font-size:18px;
+}
+
+/* ---------- Circle ---------- */
+
+.btn-circle{
+    width:56px;
+    height:56px;
+    min-width:56px;
+    padding:0;
+    border-radius:50%;
+}
+
+/* ---------- Icon ---------- */
+
+.btn-icon{
+    gap:8px;
+}
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.card{
+    background:var(--surface-color);
+    border:1px solid var(--border-color);
+    border-radius:var(--radius-large);
+    padding:20px;
+    box-shadow:var(--shadow-small);
+    transition:var(--transition-normal);
+}
+
+.card:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--shadow-medium);
+}
+
+/* ---------- Flat ---------- */
+
+.card-flat{
+    box-shadow:none;
+}
+
+/* ---------- Hover ---------- */
+
+.card-hover{
+    cursor:pointer;
+}
+
+.card-hover:hover{
+    border-color:var(--primary-color);
+}
+
+/* ---------- Border ---------- */
+
+.card-bordered{
+    border:2px solid var(--border-color);
+}
+
+/* ---------- Selected ---------- */
+
+.card-selected{
+    border:2px solid var(--primary-color);
+    background:#F8F9FF;
+}
+
+/* ---------- Header ---------- */
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+/* ---------- Body ---------- */
+
+.card-body{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+/* ---------- Footer ---------- */
+
+.card-footer{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    margin-top:20px;
+}
+
+/* ==========================================
+   BADGES
+========================================== */
+
+.badge{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* ---------- Success ---------- */
+
+.badge-success{
+    background:#DCFCE7;
+    color:#15803D;
+}
+
+/* ---------- Danger ---------- */
+
+.badge-danger{
+    background:#FEE2E2;
+    color:#B91C1C;
+}
+
+/* ---------- Warning ---------- */
+
+.badge-warning{
+    background:#FEF3C7;
+    color:#B45309;
+}
+
+/* ---------- Info ---------- */
+
+.badge-info{
+    background:#DBEAFE;
+    color:#1D4ED8;
+}
+
+/* ---------- Gray ---------- */
+
+.badge-gray{
+    background:#F3F4F6;
+    color:#4B5563;
+}
+
+/* ==========================================
+   CHIPS
+========================================== */
+
+.chip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 14px;
+    border-radius:999px;
+    background:#F3F4F6;
+    color:var(--text-color);
+    font-size:14px;
+}
+
+.chip-primary{
+    background:#EEF2FF;
+    color:var(--primary-color);
+}
+
+.chip-success{
+    background:#DCFCE7;
+    color:#15803D;
+}
+
+.chip-danger{
+    background:#FEE2E2;
+    color:#B91C1C;
+}
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.divider{
+    width:100%;
+    height:1px;
+    background:var(--border-color);
+    margin:24px 0;
+}
+
+.divider-thick{
+    height:2px;
+}
+
+.divider-dashed{
+    border-top:2px dashed var(--border-color);
+    background:none;
+}
+
+/* ==========================================
+   ROOM CARD
+========================================== */
+
+.room-card{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.room-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+.room-title{
+    font-size:18px;
+    font-weight:700;
+    color:var(--text-color);
+}
+
+.room-time{
+    font-size:14px;
+    color:var(--text-light);
+}
+
+.room-info{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:14px;
+    color:var(--text-light);
+}
+
+.room-footer{
+    display:flex;
+    justify-content:flex-end;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:430px){
+    .btn{
+        width:100%;
+    }
+
+    .btn-circle{
+        width:52px;
+        min-width:52px;
+        height:52px;
+    }
+
+    .card{
+        padding:18px;
+    }
+
+    .card-footer{
+        flex-direction:column;
+    }
+}
+
+/* ==========================================
+   COMPONENTS.CSS
+   Part 2
+   Inputs / Textareas / Selects
+   Checkboxes / Radios / Switches
+========================================== */
+
+/* ==========================================
+   FORM GROUP
+========================================== */
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:20px;
+}
+
+/* ==========================================
+   LABEL
+========================================== */
+
+.form-label{
+    font-size:15px;
+    font-weight:600;
+    color:var(--text-color);
+}
+
+.required{
+    color:var(--danger-color);
+    margin-left:4px;
+}
+
+/* ==========================================
+   INPUT
+========================================== */
+
+.input{
+    width:100%;
+    height:var(--input-height);
+    padding:0 18px;
+    border:2px solid var(--border-color);
+    border-radius:var(--radius-medium);
+    background:var(--surface-color);
+    color:var(--text-color);
+    font-size:16px;
+    transition:var(--transition-fast);
+}
+
+.input:hover{
+    border-color:#C7CED8;
+}
+
+.input:focus{
+    border-color:var(--primary-color);
+    box-shadow:0 0 0 4px rgba(91,92,226,.15);
+}
+
+.input:disabled{
+    background:#F3F4F6;
+    color:#9CA3AF;
+}
+
+/* Placeholder */
+
+.input::placeholder{
+    color:var(--text-light);
+}
+
+/* ==========================================
+   INPUT SIZES
+========================================== */
+
+.input-small{
+    height:42px;
+    font-size:14px;
+}
+
+.input-large{
+    height:64px;
+    font-size:18px;
+}
+
+/* ==========================================
+   INPUT STATES
+========================================== */
+
+.input-success{
+    border-color:var(--secondary-color);
+}
+
+.input-warning{
+    border-color:var(--warning-color);
+}
+
+.input-error{
+    border-color:var(--danger-color);
+}
+
+.input-readonly{
+    background:#F8FAFC;
+}
+
+/* ==========================================
+   TEXTAREA
+========================================== */
+
+.textarea{
+    width:100%;
+    min-height:140px;
+    padding:16px;
+    resize:vertical;
+    border:2px solid var(--border-color);
+    border-radius:var(--radius-medium);
+    background:var(--surface-color);
+    font-size:16px;
+    transition:var(--transition-fast);
+}
+
+.textarea:hover{
+    border-color:#C7CED8;
+}
+
+.textarea:focus{
+    border-color:var(--primary-color);
+    box-shadow:0 0 0 4px rgba(91,92,226,.15);
+}
+
+.textarea::placeholder{
+    color:var(--text-light);
+}
+
+/* ==========================================
+   SELECT
+========================================== */
+
+.select{
+    width:100%;
+    height:var(--input-height);
+    padding:0 18px;
+    border:2px solid var(--border-color);
+    border-radius:var(--radius-medium);
+    background:var(--surface-color);
+    color:var(--text-color);
+    font-size:16px;
+    appearance:none;
+    cursor:pointer;
+}
+
+.select:hover{
+    border-color:#C7CED8;
+}
+
+.select:focus{
+    border-color:var(--primary-color);
+    box-shadow:0 0 0 4px rgba(91,92,226,.15)
+}
+
+/* ==========================================
+   INPUT WITH ICON
+========================================== */
+
+.input-group{
+    position:relative;
+    width:100%;
+}
+
+.input-group .input{
+    padding-left:50px;
+}
+
+.input-icon{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--text-light);
+    font-size:18px;
+}
+
+/* ==========================================
+   HELP TEXT
+========================================== */
+
+.form-help{
+
+    font-size:13px;
+
+    color:var(--text-light);
+
+}
+
+.form-error{
+
+    font-size:13px;
+
+    color:var(--danger-color);
+
+}
+
+.form-success{
+
+    font-size:13px;
+
+    color:var(--secondary-color);
+
+}
+
+/* ==========================================
+   CHECKBOX
+========================================== */
+
+.checkbox-group{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.checkbox{
+    width:20px;
+    height:20px;
+    accent-color:var(--primary-color);
+    cursor:pointer;
+}
+
+.checkbox-label{
+    font-size:15px;
+    color:var(--text-color);
+    cursor:pointer;
+}
+
+/* ==========================================
+   RADIO
+========================================== */
+
+.radio-group{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.radio{
+
+    width:20px;
+
+    height:20px;
+
+    accent-color:var(--primary-color);
+
+    cursor:pointer;
+
+}
+
+.radio-label{
+
+    font-size:15px;
+
+    cursor:pointer;
+
+}
+
+/* ==========================================
+   FORM ROW
+========================================== */
+
+.form-row{
+
+    display:flex;
+
+    gap:16px;
+
+}
+
+.form-row .form-group{
+
+    flex:1;
+
+}
+
+/* ==========================================
+   SEARCH BOX
+========================================== */
+
+.search-box{
+
+    position:relative;
+
+}
+
+.search-box .input{
+
+    padding-left:48px;
+
+}
+
+.search-icon{
+
+    position:absolute;
+
+    top:50%;
+
+    left:18px;
+
+    transform:translateY(-50%);
+
+    color:var(--text-light);
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:430px){
+
+    .form-row{
+
+        flex-direction:column;
+
+        gap:0;
+
+    }
+
+}
+
+/* ==========================================
+   COMPONENTS.CSS
+   Part 3
+   Dialogs / Toasts / Loading
+   Progress / Avatar / Status
+========================================== */
+
+/* ==========================================
+   DIALOG
+========================================== */
+
+.dialog-overlay{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:1000;
+
+    animation:fadeIn .2s ease;
+
+}
+
+.dialog{
+
+    width:90%;
+    max-width:360px;
+
+    background:var(--surface-color);
+
+    border-radius:var(--radius-large);
+
+    padding:24px;
+
+    box-shadow:var(--shadow-large);
+
+    animation:dialogPop .25s ease;
+
+}
+
+.dialog-header{
+
+    margin-bottom:16px;
+
+}
+
+.dialog-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--text-color);
+
+}
+
+.dialog-body{
+
+    color:var(--text-light);
+
+    line-height:1.7;
+
+    margin-bottom:24px;
+
+}
+
+.dialog-footer{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:12px;
+
+}
+
+/* ==========================================
+   TOAST
+========================================== */
+
+.toast{
+
+    position:fixed;
+
+    top:20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    min-width:280px;
+
+    max-width:380px;
+
+    padding:16px 20px;
+
+    border-radius:var(--radius-medium);
+
+    color:#FFFFFF;
+
+    font-weight:600;
+
+    box-shadow:var(--shadow-medium);
+
+    z-index:1200;
+
+    animation:slideDown .3s ease;
+
+}
+
+.toast-success{
+
+    background:var(--secondary-color);
+
+}
+
+.toast-error{
+
+    background:var(--danger-color);
+
+}
+
+.toast-warning{
+
+    background:var(--warning-color);
+
+}
+
+.toast-info{
+
+    background:var(--info-color);
+
+}
+
+/* ==========================================
+   LOADING
+========================================== */
+
+.loading{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.loading-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(255,255,255,.8);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+}
+
+.spinner{
+
+    width:48px;
+
+    height:48px;
+
+    border:5px solid #E5E7EB;
+
+    border-top:5px solid var(--primary-color);
+
+    border-radius:50%;
+
+    animation:spin .8s linear infinite;
+
+}
+
+.loading-text{
+
+    margin-top:16px;
+
+    font-size:15px;
+
+    color:var(--text-light);
+
+}
+
+/* ==========================================
+   PROGRESS BAR
+========================================== */
+
+.progress{
+
+    width:100%;
+
+    height:10px;
+
+    background:#E5E7EB;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+}
+
+.progress-bar{
+
+    height:100%;
+
+    background:var(--primary-color);
+
+    border-radius:999px;
+
+    transition:width .4s ease;
+
+}
+
+/* Progress Colors */
+
+.progress-success .progress-bar{
+
+    background:var(--secondary-color);
+
+}
+
+.progress-warning .progress-bar{
+
+    background:var(--warning-color);
+
+}
+
+.progress-danger .progress-bar{
+
+    background:var(--danger-color);
+
+}
+
+/* ==========================================
+   CIRCULAR PROGRESS
+========================================== */
+
+.progress-circle{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border:6px solid #E5E7EB;
+
+    font-weight:700;
+
+    color:var(--primary-color);
+
+}
+
+/* ==========================================
+   AVATAR
+========================================== */
+
+.avatar{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+    background:var(--primary-color);
+
+    color:#FFFFFF;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    overflow:hidden;
+
+}
+
+.avatar img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+.avatar-small{
+
+    width:36px;
+
+    height:36px;
+
+    font-size:14px;
+
+}
+
+.avatar-large{
+
+    width:72px;
+
+    height:72px;
+
+    font-size:26px;
+
+}
+
+/* ==========================================
+   STATUS DOT
+========================================== */
+
+.status-dot{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    display:inline-block;
+
+}
+
+.status-online{
+
+    background:#22C55E;
+
+}
+
+.status-offline{
+
+    background:#9CA3AF;
+
+}
+
+.status-away{
+
+    background:#F59E0B;
+
+}
+
+.status-busy{
+
+    background:#EF4444;
+
+}
+
+/* ==========================================
+   USER STATUS
+========================================== */
+
+.user-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.user-study{
+
+    color:#2563EB;
+
+}
+
+.user-break{
+
+    color:#F59E0B;
+
+}
+
+.user-offline{
+
+    color:#9CA3AF;
+
+}
+
+/* ==========================================
+   ROOM STATUS
+========================================== */
+
+.room-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.room-open{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+}
+
+.room-full{
+
+    background:#FEE2E2;
+
+    color:#B91C1C;
+
+}
+
+.room-running{
+
+    background:#DBEAFE;
+
+    color:#1D4ED8;
+
+}
+
+.room-finished{
+
+    background:#F3F4F6;
+
+    color:#6B7280;
+
+}
+
+/* ==========================================
+   ICON LABEL
+========================================== */
+
+.icon-label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes dialogPop{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes slideDown{
+
+    from{
+
+        opacity:0;
+
+        transform:translate(-50%,-20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translate(-50%,0);
+
+    }
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:430px){
+
+    .dialog{
+
+        width:92%;
+
+        padding:20px;
+
+    }
+
+    .toast{
+
+        width:90%;
+
+        min-width:0;
+
+    }
+
+    .avatar-large{
+
+        width:64px;
+
+        height:64px;
+
+    }
+
+}
+
+/* ==========================================
+   COMPONENTS.CSS
+   Part 4
+   Learning Support System Components
+========================================== */
+
+
+/* ==========================================
+   TIMER
+========================================== */
+
+.timer{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:32px;
+
+    font-weight:700;
+
+    color:var(--primary-color);
+
+}
+
+.timer-small{
+
+    font-size:22px;
+
+}
+
+.timer-large{
+
+    font-size:42px;
+
+}
+
+.timer-label{
+
+    font-size:14px;
+
+    color:var(--text-light);
+
+    margin-top:6px;
+
+    text-align:center;
+
+}
+
+/* ==========================================
+   COUNTDOWN BOX
+========================================== */
+
+.countdown{
+
+    background:#EEF2FF;
+
+    border:2px solid #C7D2FE;
+
+    border-radius:var(--radius-large);
+
+    padding:24px;
+
+    text-align:center;
+
+}
+
+.countdown-warning{
+
+    background:#FEF3C7;
+
+    border-color:#FCD34D;
+
+}
+
+.countdown-danger{
+
+    background:#FEE2E2;
+
+    border-color:#FCA5A5;
+
+}
+
+/* ==========================================
+   STUDY CARD
+========================================== */
+
+.study-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.study-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.study-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--text-color);
+
+}
+
+.study-subtitle{
+
+    font-size:14px;
+
+    color:var(--text-light);
+
+}
+
+.study-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.study-footer{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:12px;
+
+}
+
+/* ==========================================
+   ROOM INFORMATION
+========================================== */
+
+.room-capacity{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    color:var(--text-light);
+
+}
+
+.room-members{
+
+    display:flex;
+
+    gap:6px;
+
+    align-items:center;
+
+}
+
+.room-members .avatar{
+
+    margin-left:-10px;
+
+    border:3px solid white;
+
+}
+
+/* ==========================================
+   STATISTICS CARD
+========================================== */
+
+.stats-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+    text-align:center;
+
+}
+
+.stats-number{
+
+    font-size:36px;
+
+    font-weight:700;
+
+    color:var(--primary-color);
+
+}
+
+.stats-label{
+
+    font-size:15px;
+
+    color:var(--text-light);
+
+}
+
+.stats-icon{
+
+    font-size:34px;
+
+}
+
+/* ==========================================
+   DASHBOARD GRID
+========================================== */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:16px;
+
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-state{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:48px 24px;
+
+}
+
+.empty-icon{
+
+    font-size:72px;
+
+    margin-bottom:20px;
+
+}
+
+.empty-title{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:var(--text-color);
+
+}
+
+.empty-text{
+
+    margin-top:10px;
+
+    color:var(--text-light);
+
+    margin-bottom:24px;
+
+}
+
+/* ==========================================
+   BOTTOM NAVIGATION
+========================================== */
+
+.bottom-nav{
+
+    position:sticky;
+
+    bottom:0;
+
+    background:var(--surface-color);
+
+    border-top:1px solid var(--border-color);
+
+    display:flex;
+
+    justify-content:space-around;
+
+    padding:12px 0;
+
+    box-shadow:0 -4px 12px rgba(0,0,0,.05);
+
+}
+
+.bottom-nav-item{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:6px;
+
+    font-size:12px;
+
+    color:var(--text-light);
+
+    transition:.2s;
+
+}
+
+.bottom-nav-item:hover{
+
+    color:var(--primary-color);
+
+}
+
+.bottom-nav-item.active{
+
+    color:var(--primary-color);
+
+    font-weight:700;
+
+}
+
+.bottom-nav-icon{
+
+    font-size:22px;
+
+}
+
+/* ==========================================
+   FLOATING BUTTON
+========================================== */
+
+.fab{
+
+    position:fixed;
+
+    right:24px;
+
+    bottom:90px;
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    background:var(--primary-color);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    box-shadow:var(--shadow-large);
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.fab:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/* ==========================================
+   PULSE
+========================================== */
+
+.pulse{
+
+    animation:pulse 1.8s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================================
+   FLOAT
+========================================== */
+
+.float{
+
+    animation:float 3s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================
+   FADE UP
+========================================== */
+
+.fade-up{
+
+    animation:fadeUp .4s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================
+   SCALE IN
+========================================== */
+
+.scale-in{
+
+    animation:scaleIn .25s ease;
+
+}
+
+@keyframes scaleIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================================
+   SHAKE
+========================================== */
+
+.shake{
+
+    animation:shake .35s;
+
+}
+
+@keyframes shake{
+
+    0%{transform:translateX(0);}
+    20%{transform:translateX(-5px);}
+    40%{transform:translateX(5px);}
+    60%{transform:translateX(-5px);}
+    80%{transform:translateX(5px);}
+    100%{transform:translateX(0);}
+
+}
+
+/* ==========================================
+   FADE IN
+========================================== */
+
+.fade-in{
+
+    animation:fadeIn .4s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:430px){
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .timer{
+
+        font-size:28px;
+
+    }
+
+    .stats-number{
+
+        font-size:30px;
+
+    }
+
+    .fab{
+
+        width:56px;
+
+        height:56px;
+
+        right:18px;
+
+        bottom:85px;
+
+    }
+
+}

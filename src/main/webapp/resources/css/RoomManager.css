@@ -1,0 +1,149 @@
+@charset "UTF-8";
+
+@charset "UTF-8";
+
+/* ==============================
+   Page
+============================== */
+.manager-page {
+	width: 100vw;
+	height: 100vh;
+	background: #C8EFFC;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.manager-container {
+	width: 390px;
+	height: 844px;
+	background: #C8EFFC;
+	overflow: hidden;
+	position: relative;
+}
+
+/* ==============================
+   Header
+============================== */
+.manager-header {
+	text-align: center;
+	border-bottom: 2px solid #222;
+	padding: 35px 0 25px;
+}
+
+.manager-header h1 {
+	margin: 0;
+	font-size: 32px;
+	font-weight: 800;
+	color: #000;
+}
+
+.manager-header p {
+	margin-top: 18px;
+	font-size: 23px;
+	font-weight: 700;
+	color: #B7B7B7;
+}
+
+/* ==============================
+   Room Panel
+============================== */
+.room-panel {
+	margin: 15px;
+	padding: 15px;
+	border: 2px solid #4CAF50;
+	background: white;
+}
+
+.room-panel-header {
+	height: 82px;
+	border: 2px solid #4CAF50;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 10px;
+}
+
+.room-panel-header h2 {
+	font-size: 25px;
+	font-weight: 400;
+}
+
+/* Add Button */
+.add-button {
+	width: 180px;
+	height: 45px;
+	border: none;
+	border-radius: 10px;
+	background: #7BC5E8;
+	font-size: 22px;
+	color: #333;
+}
+
+/* ==============================
+   Room Card
+============================== */
+.room-list {
+	margin-top: 30px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.manager-room-card {
+	height: 98px;
+	border: 2px solid #4CAF50;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 10px;
+}
+
+.manager-room-name {
+	font-size: 23px;
+	color: #333;
+}
+
+.room-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.room-actions form {
+	margin: 0;
+}
+
+.edit-button, .delete-button {
+	width: 115px;
+	height: 34px;
+	background: white;
+	border-radius: 7px;
+	font-size: 20px;
+}
+
+.edit-button {
+	border: 2px solid #7BC5E8;
+	color: #555;
+}
+
+.delete-button {
+	border: 2px solid red;
+	color: #555;
+}
+
+/* ==============================
+   Logout
+============================== */
+.logout-button {
+	position: absolute;
+	right: 15px;
+	bottom: 0;
+	width: 155px;
+	height: 45px;
+	border: none;
+	border-radius: 10px 0 0 0;
+	background: #7BC5E8;
+	font-size: 22px;
+	color: #333;
+}

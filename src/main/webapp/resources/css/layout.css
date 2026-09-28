@@ -1,0 +1,174 @@
+@charset "UTF-8";
+
+/* ==========================================
+   LAYOUT.CSS
+========================================== */
+
+/* ---------- Body Layout ---------- */
+body {
+	display: flex;
+	justify-content: center;
+	background: var(--background-color);
+}
+
+/* ---------- Smartphone Container ---------- */
+.mobile-container {
+	width: 100%;
+	max-width: var(--max-mobile-width);
+	min-height: 100vh;
+	background: #D3DEF1;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	box-shadow: 0 0 30px rgba(0, 0, 0, .08);
+	overflow: hidden;
+}
+
+/* ---------- Main Page ---------- */
+.page {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: 24px;
+}
+
+/* ---------- Section ---------- */
+.section {
+	margin-bottom: 32px;
+}
+
+/* ---------- Header ---------- */
+.page-header {
+	margin-bottom: 28px;
+}
+
+.page-title {
+	font-size: 28px;
+	font-weight: 700;
+	color: var(--text-color);
+}
+
+.page-description {
+	margin-top: 6px;
+	font-size: 15px;
+	color: var(--text-light);
+}
+
+/* ---------- Container ---------- */
+.container {
+	width: 100%;
+}
+
+/* ---------- Grid ---------- */
+.grid {
+	display: grid;
+	gap: 20px;
+}
+
+/* ---------- Two Column ---------- */
+.grid-2 {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+/* ---------- Three Column ---------- */
+.grid-3 {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---------- Flex ---------- */
+.flex {
+	display: flex;
+}
+
+.flex-column {
+	display: flex;
+	flex-direction: column;
+}
+
+.flex-center {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.flex-between {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.flex-end {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+
+.flex-wrap {
+	flex-wrap: wrap;
+}
+
+/* ---------- Gap ---------- */
+.gap-xs {
+	gap: 8px;
+}
+
+.gap-sm {
+	gap: 12px;
+}
+
+.gap-md {
+	gap: 20px;
+}
+
+.gap-lg {
+	gap: 28px;
+}
+
+/* ---------- Width ---------- */
+.w-100 {
+	width: 100%;
+}
+
+.h-100 {
+	height: 100%;
+}
+
+/* ---------- Divider ---------- */
+.divider {
+	width: 100%;
+	height: 1px;
+	background: var(--border-color);
+	margin: 28px 0;
+}
+
+/* ---------- Bottom Action ---------- */
+.bottom-action {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 32px;
+	padding-bottom: 16px;
+}
+
+/* ---------- Footer ---------- */
+.page-footer {
+	margin-top: auto;
+	padding-top: 20px;
+}
+
+/* ---------- Desktop ---------- */
+@media ( min-width :768px) {
+	.mobile-container {
+		border-radius: 20px;
+		margin: 20px 0;
+	}
+}
+
+/* ---------- Small Phones ---------- */
+@media ( max-width :430px) {
+	.page {
+		padding: 20px;
+	}
+	.page-title {
+		font-size: 24px;
+	}
+}

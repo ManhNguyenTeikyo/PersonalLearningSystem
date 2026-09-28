@@ -1,0 +1,351 @@
+@charset "UTF-8";
+
+
+/* ==============================
+   Page
+============================== */
+
+.form-page{
+
+	width:100vw;
+
+	height:100vh;
+
+	background:#E8E8E8;
+
+	display:flex;
+
+	justify-content:center;
+
+	align-items:center;
+
+}
+
+
+
+/* ==============================
+   Smartphone Frame
+============================== */
+
+.form-container{
+
+	width:390px;
+
+	height:844px;
+
+	background:#C8EFFC;
+
+	overflow:hidden;
+
+	position:relative;
+
+	padding:0 15px;
+
+	border-radius:25px;
+
+	box-shadow:
+		0 0 20px rgba(0,0,0,0.25);
+
+	border:3px solid #333;
+
+}
+
+
+
+
+
+/* ==============================
+   Header
+============================== */
+
+
+.form-header{
+
+	text-align:center;
+
+	border-bottom:2px solid #222;
+
+	padding:35px 0 25px;
+
+	position:relative;
+
+}
+
+
+
+.form-header h1{
+
+	margin:0;
+
+	font-size:32px;
+
+	font-weight:800;
+
+	color:#000;
+
+}
+
+
+
+
+
+.back-button{
+
+	position:absolute;
+
+	left:5px;
+
+	top:35px;
+
+	width:42px;
+
+	height:42px;
+
+	display:flex;
+
+	align-items:center;
+
+	justify-content:center;
+
+
+	text-decoration:none;
+
+	font-size:32px;
+
+	font-weight:bold;
+
+	color:#333;
+
+}
+
+
+
+
+
+
+/* ==============================
+   Form Panel
+============================== */
+
+
+.room-form-panel{
+
+
+	margin-top:20px;
+
+
+	background:white;
+
+
+	border:2px solid #4CAF50;
+
+
+	padding:20px;
+
+
+
+}
+
+
+
+
+
+
+/* ==============================
+   Form Item
+============================== */
+
+
+.form-item{
+
+
+	margin-bottom:22px;
+
+
+}
+
+
+
+.form-item label{
+
+
+	display:block;
+
+
+	font-size:22px;
+
+
+	font-weight:700;
+
+
+	margin-bottom:10px;
+
+
+}
+
+
+
+
+/* ==============================
+   Input
+============================== */
+
+
+.form-input{
+
+
+	width:100%;
+
+
+	height:45px;
+
+
+	box-sizing:border-box;
+
+
+	border:2px solid #4CAF50;
+
+
+	border-radius:8px;
+
+
+	padding:0 10px;
+
+
+	font-size:18px;
+
+
+	background:white;
+
+
+}
+
+
+
+
+
+
+/* ==============================
+   Radio
+============================== */
+
+
+.radio-box{
+
+
+	height:45px;
+
+
+	border:2px solid #4CAF50;
+
+
+	border-radius:8px;
+
+
+	display:flex;
+
+
+	align-items:center;
+
+
+	padding-left:12px;
+
+
+	font-size:20px;
+
+
+	gap:10px;
+
+
+}
+
+
+
+
+.radio-box input{
+
+	width:18px;
+
+	height:18px;
+
+}
+
+
+
+
+
+/* ==============================
+   Button
+============================== */
+
+
+.form-button-area{
+
+
+	margin-top:30px;
+
+
+}
+
+
+
+
+.save-button{
+
+
+	width:100%;
+
+
+	height:50px;
+
+
+	border:none;
+
+
+	border-radius:10px;
+
+
+	background:#7BC5E8;
+
+
+	font-size:22px;
+
+
+	color:#333;
+
+
+	cursor:pointer;
+
+
+}
+
+
+
+
+.save-button:hover{
+
+	opacity:.8;
+
+}
+
+
+
+
+/* ==============================
+   Mobile
+============================== */
+
+
+@media(max-width:430px){
+
+
+	.form-container{
+
+		width:390px;
+
+		height:844px;
+
+	}
+
+
+}

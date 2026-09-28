@@ -1,0 +1,570 @@
+@charset "UTF-8";
+
+/* ==========================================
+   UTILITIES.CSS
+   Personal Learning Support System
+========================================== */
+
+/* ==========================================
+   DISPLAY
+========================================== */
+
+.d-none{
+    display:none !important;
+}
+
+.d-block{
+    display:block !important;
+}
+
+.d-inline{
+    display:inline !important;
+}
+
+.d-inline-block{
+    display:inline-block !important;
+}
+
+.d-flex{
+    display:flex !important;
+}
+
+.d-grid{
+    display:grid !important;
+}
+
+/* ==========================================
+   FLEX
+========================================== */
+
+.flex-row{
+    flex-direction:row !important;
+}
+
+.flex-column{
+    flex-direction:column !important;
+}
+
+.flex-wrap{
+    flex-wrap:wrap !important;
+}
+
+.flex-center{
+    display:flex !important;
+    justify-content:center;
+    align-items:center;
+}
+
+.flex-between{
+    display:flex !important;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.flex-around{
+    display:flex !important;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.flex-evenly{
+    display:flex !important;
+    justify-content:space-evenly;
+    align-items:center;
+}
+
+.flex-end{
+    display:flex !important;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+.align-start{
+    align-items:flex-start;
+}
+
+.align-center{
+    align-items:center;
+}
+
+.align-end{
+    align-items:flex-end;
+}
+
+.justify-start{
+    justify-content:flex-start;
+}
+
+.justify-center{
+    justify-content:center;
+}
+
+.justify-end{
+    justify-content:flex-end;
+}
+
+/* ==========================================
+   WIDTH
+========================================== */
+
+.w-25{
+    width:25%;
+}
+
+.w-50{
+    width:50%;
+}
+
+.w-75{
+    width:75%;
+}
+
+.w-100{
+    width:100%;
+}
+
+.max-w-100{
+    max-width:100%;
+}
+
+/* ==========================================
+   HEIGHT
+========================================== */
+
+.h-25{
+    height:25%;
+}
+
+.h-50{
+    height:50%;
+}
+
+.h-75{
+    height:75%;
+}
+
+.h-100{
+    height:100%;
+}
+
+/* ==========================================
+   MARGIN TOP
+========================================== */
+
+.mt-0{
+    margin-top:0;
+}
+
+.mt-4{
+    margin-top:4px;
+}
+
+.mt-8{
+    margin-top:8px;
+}
+
+.mt-12{
+    margin-top:12px;
+}
+
+.mt-16{
+    margin-top:16px;
+}
+
+.mt-20{
+    margin-top:20px;
+}
+
+.mt-24{
+    margin-top:24px;
+}
+
+.mt-32{
+    margin-top:32px;
+}
+
+.mt-40{
+    margin-top:40px;
+}
+
+/* ==========================================
+   MARGIN BOTTOM
+========================================== */
+
+.mb-0{
+    margin-bottom:0;
+}
+
+.mb-8{
+    margin-bottom:8px;
+}
+
+.mb-12{
+    margin-bottom:12px;
+}
+
+.mb-16{
+    margin-bottom:16px;
+}
+
+.mb-20{
+    margin-bottom:20px;
+}
+
+.mb-24{
+    margin-bottom:24px;
+}
+
+.mb-32{
+    margin-bottom:32px;
+}
+
+.mb-40{
+    margin-bottom:40px;
+}
+
+/* ==========================================
+   MARGIN LEFT
+========================================== */
+
+.ml-8{
+    margin-left:8px;
+}
+
+.ml-12{
+    margin-left:12px;
+}
+
+.ml-16{
+    margin-left:16px;
+}
+
+.ml-20{
+    margin-left:20px;
+}
+
+/* ==========================================
+   MARGIN RIGHT
+========================================== */
+
+.mr-8{
+    margin-right:8px;
+}
+
+.mr-12{
+    margin-right:12px;
+}
+
+.mr-16{
+    margin-right:16px;
+}
+
+.mr-20{
+    margin-right:20px;
+}
+
+/* ==========================================
+   PADDING
+========================================== */
+
+.p-0{
+    padding:0;
+}
+
+.p-8{
+    padding:8px;
+}
+
+.p-12{
+    padding:12px;
+}
+
+.p-16{
+    padding:16px;
+}
+
+.p-20{
+    padding:20px;
+}
+
+.p-24{
+    padding:24px;
+}
+
+.p-32{
+    padding:32px;
+}
+
+/* ==========================================
+   GAP
+========================================== */
+
+.gap-4{
+    gap:4px;
+}
+
+.gap-8{
+    gap:8px;
+}
+
+.gap-12{
+    gap:12px;
+}
+
+.gap-16{
+    gap:16px;
+}
+
+.gap-20{
+    gap:20px;
+}
+
+.gap-24{
+    gap:24px;
+}
+
+.gap-32{
+    gap:32px;
+}
+
+/* ==========================================
+   TEXT ALIGN
+========================================== */
+
+.text-left{
+    text-align:left;
+}
+
+.text-center{
+    text-align:center;
+}
+
+.text-right{
+    text-align:right;
+}
+
+/* ==========================================
+   FONT
+========================================== */
+
+.fw-normal{
+    font-weight:400;
+}
+
+.fw-semibold{
+    font-weight:600;
+}
+
+.fw-bold{
+    font-weight:700;
+}
+
+/* ==========================================
+   COLORS
+========================================== */
+
+.text-primary{
+    color:var(--primary-color);
+}
+
+.text-success{
+    color:var(--secondary-color);
+}
+
+.text-danger{
+    color:var(--danger-color);
+}
+
+.text-warning{
+    color:var(--warning-color);
+}
+
+.text-muted{
+    color:var(--text-light);
+}
+
+.bg-primary{
+    background:var(--primary-color);
+}
+
+.bg-success{
+    background:var(--secondary-color);
+}
+
+.bg-danger{
+    background:var(--danger-color);
+}
+
+.bg-warning{
+    background:var(--warning-color);
+}
+
+.bg-white{
+    background:var(--surface-color);
+}
+
+/* ==========================================
+   BORDER
+========================================== */
+
+.border{
+    border:1px solid var(--border-color);
+}
+
+.rounded-sm{
+    border-radius:var(--radius-small);
+}
+
+.rounded{
+    border-radius:var(--radius-medium);
+}
+
+.rounded-lg{
+    border-radius:var(--radius-large);
+}
+
+.rounded-pill{
+    border-radius:var(--radius-round);
+}
+
+/* ==========================================
+   SHADOW
+========================================== */
+
+.shadow-sm{
+    box-shadow:var(--shadow-small);
+}
+
+.shadow{
+    box-shadow:var(--shadow-medium);
+}
+
+.shadow-lg{
+    box-shadow:var(--shadow-large);
+}
+
+/* ==========================================
+   POSITION
+========================================== */
+
+.position-relative{
+    position:relative;
+}
+
+.position-absolute{
+    position:absolute;
+}
+
+.position-fixed{
+    position:fixed;
+}
+
+/* ==========================================
+   OVERFLOW
+========================================== */
+
+.overflow-hidden{
+    overflow:hidden;
+}
+
+.overflow-auto{
+    overflow:auto;
+}
+
+/* ==========================================
+   CURSOR
+========================================== */
+
+.cursor-pointer{
+    cursor:pointer;
+}
+
+.cursor-default{
+    cursor:default;
+}
+
+/* ==========================================
+   OPACITY
+========================================== */
+
+.opacity-0{
+    opacity:0;
+}
+
+.opacity-50{
+    opacity:.5;
+}
+
+.opacity-75{
+    opacity:.75;
+}
+
+.opacity-100{
+    opacity:1;
+}
+
+/* ==========================================
+   TRANSITIONS
+========================================== */
+
+.transition{
+    transition:var(--transition-normal);
+}
+
+.transition-fast{
+    transition:var(--transition-fast);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+.fade-in{
+    animation:fadeIn .35s ease;
+}
+
+.slide-up{
+    animation:slideUp .35s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+@keyframes slideUp{
+
+    from{
+        opacity:0;
+        transform:translateY(16px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:430px){
+
+    .mobile-hidden{
+        display:none !important;
+    }
+
+    .w-mobile-100{
+        width:100% !important;
+    }
+
+}

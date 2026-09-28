@@ -1,0 +1,144 @@
+@charset "UTF-8";
+
+/* ==========================================
+   VARIABLES.CSS
+   Personal Learning Support System
+   Global Design System
+========================================== */
+
+:root{
+
+    /* ======================================
+       BRAND COLORS
+    ====================================== */
+
+    --primary-color:#5B5CE2;
+    --primary-hover:#4F46E5;
+
+    --secondary-color:#22C55E;
+    --secondary-hover:#16A34A;
+
+    --warning-color:#F59E0B;
+    --danger-color:#EF4444;
+
+    --info-color:#3B82F6;
+
+    /* ======================================
+       BACKGROUND
+    ====================================== */
+
+    --background-color:#F5F7FB;
+    --surface-color:#FFFFFF;
+
+    /* ======================================
+       TEXT
+    ====================================== */
+
+    --text-color:#1F2937;
+    --text-light:#6B7280;
+    --text-white:#FFFFFF;
+
+    /* ======================================
+       BORDER
+    ====================================== */
+
+    --border-color:#E5E7EB;
+    --border-hover:#D1D5DB;
+
+    /* ======================================
+       DISABLED
+    ====================================== */
+
+    --disabled-color:#D1D5DB;
+
+    /* ======================================
+       TYPOGRAPHY
+    ====================================== */
+
+    --font-family:
+        "Noto Sans JP",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    --font-title:32px;
+    --font-heading:24px;
+    --font-subtitle:20px;
+    --font-body:16px;
+    --font-small:14px;
+    --font-tiny:12px;
+
+    --font-bold:700;
+    --font-semibold:600;
+    --font-normal:400;
+
+    /* ======================================
+       BORDER RADIUS
+    ====================================== */
+
+    --radius-small:8px;
+    --radius-medium:14px;
+    --radius-large:20px;
+    --radius-xl:28px;
+    --radius-round:999px;
+
+    /* ======================================
+       SHADOW
+    ====================================== */
+
+    --shadow-small:
+        0 2px 8px rgba(0,0,0,.08);
+
+    --shadow-medium:
+        0 8px 20px rgba(0,0,0,.12);
+
+    --shadow-large:
+        0 12px 32px rgba(0,0,0,.16);
+
+    /* ======================================
+       SPACING
+    ====================================== */
+
+    --space-xxs:4px;
+    --space-xs:8px;
+    --space-sm:12px;
+    --space-md:20px;
+    --space-lg:28px;
+    --space-xl:40px;
+    --space-xxl:56px;
+
+    /* ======================================
+       COMPONENT SIZE
+    ====================================== */
+
+    --button-height:56px;
+
+    --input-height:56px;
+
+    --mobile-width:390px;
+
+    --max-mobile-width:430px;
+
+    --header-height:80px;
+
+    /* ======================================
+       TRANSITION
+    ====================================== */
+
+    --transition-fast:.2s ease;
+
+    --transition-normal:.3s ease;
+
+    --transition-slow:.45s ease;
+
+    /* ======================================
+       Z-INDEX
+    ====================================== */
+
+    --z-header:100;
+
+    --z-dialog:900;
+
+    --z-toast:1000;
+
+}
