@@ -1,6 +1,8 @@
 package InfoSci.personalLearning.version0.controller;
 
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 import javax.servlet.http.HttpSession;
 
@@ -9,6 +11,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import InfoSci.personalLearning.version0.dao.RoomDao;
 import InfoSci.personalLearning.version0.dao.RoomMemberDao;
@@ -224,5 +227,24 @@ public class AsyncRoomController {
          */
         roomMemberDao.leaveRoom(roomId,userId);
         return "redirect:/asyncRoom";
+    }
+    
+    @GetMapping("/asyncRoomInfo")
+    @ResponseBody
+    public Map<String, Object> asyncRoomInfo(HttpSession session) {
+
+        Map<String, Object> result = new HashMap<String, Object>();
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            result.put("roomId", null);
+            return result;
+        }
+        Room room = roomDao.getAsyncRoom();
+        if (room == null) {
+            result.put("roomId", null);
+            return result;
+        }
+        result.put("roomId", room.getRoomId());
+        return result;
     }
 }

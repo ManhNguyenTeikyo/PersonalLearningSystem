@@ -65,7 +65,7 @@ public class LoginController {
 
         // User exists: verify password
         if (!password.equals(user.getPassword())) {
-            model.addAttribute("errorMessage","ユーザーIDまたはパスワードが正しくありません。");
+            model.addAttribute("errorMessage","ユーザIDまたはパスワードが一致しません。");
             return "login";
         }
 

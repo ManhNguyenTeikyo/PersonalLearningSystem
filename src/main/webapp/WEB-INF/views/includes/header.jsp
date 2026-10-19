@@ -24,7 +24,8 @@
         </a>
 
         <!-- 非同期部屋 -->
-        <a href="${pageContext.request.contextPath}/asyncRoom"
+        <a href="${pageContext.request.contextPath}/asyncRoom" 
+           id="asyncStudyRoomLink"
            class="page-link ${activePage == 'async' ? 'active' : ''}">
             非同期部屋
         </a>

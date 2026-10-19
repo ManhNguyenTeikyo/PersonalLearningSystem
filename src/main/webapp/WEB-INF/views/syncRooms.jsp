@@ -250,7 +250,7 @@
 		            この部屋で学習する目標を選択してください。
 		        </p>
 		        <form action="${pageContext.request.contextPath}/joinRoom"
-		              method="post" class="goal-selection-form">
+		              method="post" class="goal-selection-form" id="goalSelectionForm">
 		            <!-- 選択された部屋 -->
 		            <input type="hidden"
 		                   id="selectedRoomId"
@@ -345,7 +345,7 @@ tabs.forEach(tab => {
 /* ============================
    Prevent double submit only on the action button
    ============================ */
-const goalSelectionForm = document.querySelector(".goal-selection-form");
+const goalSelectionForm = document.getElementById("goalSelectionForm");
 if (goalSelectionForm) {
 	goalSelectionForm.addEventListener("submit", function() {
 		const submitButton = goalSelectionForm.querySelector("button[type='submit']");
@@ -454,29 +454,88 @@ Goal Selection Modal
 ============================ */
 
 function openGoalModal(roomId) {
- const modal = document.getElementById("goalModal");
- const roomIdInput = document.getElementById("selectedRoomId");
- if (!modal || !roomIdInput) {
-     return;
- }
- // 部屋IDをセット
- roomIdInput.value = roomId;
+    const modal = document.getElementById("goalModal");
+    const roomIdInput = document.getElementById("selectedRoomId");
 
- // モーダル表示
- modal.classList.add("show");
+    if (!modal || !roomIdInput) {
+        return;
+    }
 
- // 背景スクロール禁止
- document.body.classList.add("modal-open");
+    // Restore synchronous room joining
+    goalSelectionForm.action =
+        "${pageContext.request.contextPath}/joinRoom";
+
+    roomIdInput.value = roomId;
+    roomIdInput.disabled = false;
+
+    modal.classList.add("show");
+    document.body.classList.add("modal-open");
 }
 
 function closeGoalModal() {
- const modal = document.getElementById("goalModal");
- if (!modal) {
-     return;
- }
- modal.classList.remove("show");
- // 背景スクロール許可
- document.body.classList.remove("modal-open");
+    const modal = document.getElementById("goalModal");
+
+    if (modal) {
+        modal.classList.remove("show");
+        document.body.classList.remove("modal-open");
+    }
+}	
+
+/* ============================
+Async Room Goal Modal
+============================ */
+
+const asyncStudyRoomLink =
+ document.getElementById("asyncStudyRoomLink");
+
+const goalSelectionForm =
+ document.getElementById("goalSelectionForm");
+
+const selectedRoomId =
+ document.getElementById("selectedRoomId");
+
+if (asyncStudyRoomLink && goalSelectionForm && selectedRoomId) {
+
+ asyncStudyRoomLink.addEventListener("click", async function(event) {
+     event.preventDefault();
+
+     try {
+         // Get the actual asynchronous room ID from the server
+         const response = await fetch(
+             "${pageContext.request.contextPath}/asyncRoomInfo"
+         );
+
+         if (!response.ok) {
+             throw new Error("Failed to retrieve asynchronous room");
+         }
+
+         const data = await response.json();
+
+         if (!data.roomId) {
+             alert("非同期部屋を取得できませんでした。");
+             return;
+         }
+
+         // Configure the form for asynchronous room joining
+         goalSelectionForm.action =
+             "${pageContext.request.contextPath}/joinAsyncRoom";
+
+         selectedRoomId.value = data.roomId;
+         selectedRoomId.disabled = false;
+
+         // Display the existing goal modal
+         const modal = document.getElementById("goalModal");
+
+         if (modal) {
+             modal.classList.add("show");
+             document.body.classList.add("modal-open");
+         }
+
+     } catch (error) {
+         console.error(error);
+         alert("非同期部屋の情報を取得できませんでした。");
+     }
+ });
 }
 </script>
 </body>
