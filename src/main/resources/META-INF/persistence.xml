@@ -7,6 +7,8 @@
 		<class>InfoSci.personalLearning.version0.entity.Room</class>
 		<class>InfoSci.personalLearning.version0.entity.User</class>
 		<class>InfoSci.personalLearning.version0.entity.StudyGoal</class>
+		<class>InfoSci.personalLearning.version0.entity.RoomMember</class>
+		<class>InfoSci.personalLearning.version0.entity.StudySession</class>
 		<properties>
 			<property name="javax.persistence.jdbc.driver"
 				value="com.mysql.jdbc.Driver" />
@@ -14,7 +16,7 @@
 			<property name="javax.persistence.jdbc.password"
 				value="pass1" />
 			<property name="javax.persistence.jdbc.url"
-				value="jdbc:mysql://localhost/data1" />
+				value="jdbc:mysql://localhost/personalLearning?useUnicode=true&amp;characterEncoding=UTF-8"  />
 			<property name="hibernate.dialect"
 				value="org.hibernate.dialect.MySQLInnoDBDialect" />
 		</properties>

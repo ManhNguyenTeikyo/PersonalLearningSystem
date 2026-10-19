@@ -1,24 +1,19 @@
 package InfoSci.personalLearning.version0.dao;
 
+import java.util.Collections;
 import java.util.List;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.Persistence;
-import javax.persistence.PersistenceContext;
-import javax.persistence.PersistenceUnit;
 import javax.persistence.Query;
 
-import InfoSci.personalLearning.version0.entity.Room;
 import InfoSci.personalLearning.version0.entity.StudyGoal;
 import InfoSci.personalLearning.version0.entity.User;
 
 public class StudyGoalDao {
 
-    @PersistenceUnit
     private EntityManagerFactory emf;
-
-    @PersistenceContext(unitName = "Project")
     private EntityManager manager;
 
     private void createManager() {
@@ -26,14 +21,18 @@ public class StudyGoalDao {
         manager = emf.createEntityManager();
     }
 
-    /**
-     * Close EntityManager
-     */
     private void closeManager() {
-        if (manager != null && manager.isOpen()) {
-            try {
+        try {
+            if (manager != null && manager.isOpen()) {
                 manager.close();
-                emf.close();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (emf != null && emf.isOpen()) {
+                    emf.close();
+                }
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -42,56 +41,133 @@ public class StudyGoalDao {
         }
     }
 
-    // 学習目標を追加
-    public void save(StudyGoal goal) {
+    private void rollbackIfActive() {
+        try {
+            if (manager != null && manager.getTransaction() != null
+                    && manager.getTransaction().isActive()) {
+                manager.getTransaction().rollback();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /** Save a goal; attach the existing user to this EntityManager first. */
+    public boolean save(StudyGoal goal) {
         try {
             createManager();
             manager.getTransaction().begin();
+
+            if (goal == null || goal.getUser() == null) {
+                manager.getTransaction().rollback();
+                return false;
+            }
+
+            User managedUser = manager.find(User.class, goal.getUser().getUserId());
+            if (managedUser == null) {
+                manager.getTransaction().rollback();
+                return false;
+            }
+
+            goal.setUser(managedUser);
             manager.persist(goal);
             manager.getTransaction().commit();
-            closeManager();
-            return;
+            return true;
         } catch (Exception e) {
             e.printStackTrace();
+            rollbackIfActive();
+            return false;
+        } finally {
             closeManager();
         }
-        return;
     }
 
-    // 特定ユーザーの学習目標を一覧取得
+    /** Return all goals for the requested user. */
     @SuppressWarnings("unchecked")
     public List<StudyGoal> findByUser(User user) {
+        if (user == null || user.getUserId() == null) {
+            return Collections.emptyList();
+        }
         try {
             createManager();
-            Query query = manager.createQuery ("SELECT g FROM StudyGoal g WHERE g.user = :user ORDER BY g.goalId",StudyGoal.class);       
-            List<StudyGoal> list = query.getResultList();
-            closeManager();
-            return list;
-        }catch(Exception e) {
+            Query query = manager.createQuery(
+                    "SELECT g FROM StudyGoal g "
+                    + "WHERE g.user.userId = :userId ORDER BY g.goalId");
+            query.setParameter("userId", user.getUserId());
+            return query.getResultList();
+        } catch (Exception e) {
             e.printStackTrace();
+            return Collections.emptyList();
+        } finally {
             closeManager();
         }
-        return null;
     }
 
-    // 学習目標を削除（ユーザー本人の目標に限定）
+    /** Find a goal by primary key. */
+    public StudyGoal findById(int goalId) {
+        try {
+            createManager();
+            return manager.find(StudyGoal.class, goalId);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        } finally {
+            closeManager();
+        }
+    }
+
+    /** Confirm that a goal belongs to the specified user. */
+    public boolean belongsToUser(int goalId, String userId) {
+        try {
+            createManager();
+            Query query = manager.createQuery(
+                    "SELECT COUNT(g) FROM StudyGoal g "
+                    + "WHERE g.goalId = :goalId AND g.user.userId = :userId");
+            query.setParameter("goalId", goalId);
+            query.setParameter("userId", userId);
+            return ((Number) query.getSingleResult()).longValue() > 0L;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        } finally {
+            closeManager();
+        }
+    }
+
+    /**
+     * Delete only a goal owned by this user and only when no study-session
+     * records refer to it. Keeping historical goal references protects history.
+     */
     public boolean deleteGoal(int goalId, String userId) {
         try {
             createManager();
             manager.getTransaction().begin();
-            User user = manager.find(User.class, userId);
-            if (user != null) {
-                manager.remove(user);
-            }
-            manager.getTransaction().commit();
-            closeManager();
-            return true;
 
+            StudyGoal goal = manager.find(StudyGoal.class, goalId);
+            if (goal == null || goal.getUser() == null
+                    || !userId.equals(goal.getUser().getUserId())) {
+                manager.getTransaction().rollback();
+                return false;
+            }
+
+            Query historyQuery = manager.createQuery(
+                    "SELECT COUNT(s) FROM StudySession s WHERE s.goal.goalId = :goalId");
+            historyQuery.setParameter("goalId", goalId);
+            long historyCount = ((Number) historyQuery.getSingleResult()).longValue();
+            if (historyCount > 0L) {
+                manager.getTransaction().rollback();
+                return false;
+            }
+
+            manager.remove(goal);
+            manager.getTransaction().commit();
+            return true;
         } catch (Exception e) {
             e.printStackTrace();
+            rollbackIfActive();
+            return false;
+        } finally {
             closeManager();
         }
-        return false;
-        
     }
 }

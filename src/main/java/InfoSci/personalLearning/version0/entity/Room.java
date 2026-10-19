@@ -1,5 +1,8 @@
 package InfoSci.personalLearning.version0.entity;
 
+import java.time.LocalTime;
+
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -13,35 +16,46 @@ public class Room {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "room_id")
+    private Long roomId;
+
+    @Column(name = "room_name", nullable = false)
     private String roomName;
-    private String startTime;
-    private String endTime;
-    private int currentUsers;
+
+    @Column(name = "room_type", nullable = false)
+    private String roomType;
+
+    @Column(name = "start_time")
+    private LocalTime startTime;
+
+    @Column(name = "end_time")
+    private LocalTime endTime;
+
+    @Column(nullable = false)
     private int capacity;
-    private String status;
 
-    // Required by JPA
     public Room() {
-
     }
 
-    // Constructor
-    public Room(String roomName, String startTime, String endTime, int currentUsers, int capacity, String status) {
+    public Room(String roomName,
+                String roomType,
+                LocalTime startTime,
+                LocalTime endTime,
+                int capacity) {
+
         this.roomName = roomName;
+        this.roomType = roomType;
         this.startTime = startTime;
         this.endTime = endTime;
-        this.currentUsers = currentUsers;
         this.capacity = capacity;
-        this.status = status;
     }
 
-    public Long getId() {
-        return id;
+    public Long getRoomId() {
+        return roomId;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setRoomId(Long roomId) {
+        this.roomId = roomId;
     }
 
     public String getRoomName() {
@@ -52,28 +66,20 @@ public class Room {
         this.roomName = roomName;
     }
 
-    public String getStartTime() {
+    public LocalTime getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(String startTime) {
+    public void setStartTime(LocalTime startTime) {
         this.startTime = startTime;
     }
 
-    public String getEndTime() {
+    public LocalTime getEndTime() {
         return endTime;
     }
 
-    public void setEndTime(String endTime) {
+    public void setEndTime(LocalTime endTime) {
         this.endTime = endTime;
-    }
-
-    public int getCurrentUsers() {
-        return currentUsers;
-    }
-
-    public void setCurrentUsers(int currentUsers) {
-        this.currentUsers = currentUsers;
     }
 
     public int getCapacity() {
@@ -83,12 +89,12 @@ public class Room {
     public void setCapacity(int capacity) {
         this.capacity = capacity;
     }
-
-    public String getStatus() {
-        return status;
+    
+    public void setRoomType(String type) {
+        this.roomType = type;
     }
-
-    public void setStatus(String status) {
-        this.status = status;
+        
+    public String getRoomType() {
+        return roomType;
     }
 }

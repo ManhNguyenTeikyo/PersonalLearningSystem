@@ -10,17 +10,11 @@
 ========================================== */
 
 .app-header{
-
     position:sticky;
-
     top:0;
-
     z-index:var(--z-header);
-
     background:#D3DEF1;;
-
     border-bottom:1px solid var(--border-color);
-
     box-shadow:0 2px 8px rgba(0,0,0,.05);
 
 }
@@ -28,169 +22,105 @@
 /* ==========================================
    HEADER CONTAINER
 ========================================== */
-
 .header-container{
-
     display:flex;
-
     align-items:center;
-
     justify-content:space-between;
-
     padding:16px 20px;
-
     min-height:72px;
-
 }
 
 /* ==========================================
    LOGO
 ========================================== */
-
 .header-logo{
-
     display:flex;
-
     align-items:center;
-
     gap:12px;
-
 }
 
 .logo-circle{
-
     width:46px;
-
     height:46px;
-
     border-radius:50%;
-
     background:linear-gradient(
         135deg,
         var(--primary-color),
         var(--primary-hover)
     );
-
     display:flex;
-
     justify-content:center;
-
     align-items:center;
-
     color:#FFFFFF;
-
     font-size:22px;
-
     font-weight:700;
-
     box-shadow:var(--shadow-small);
-
 }
 
 .logo-text{
-
     display:flex;
-
     flex-direction:column;
-
 }
 
 .logo-title{
-
     font-size:18px;
-
     font-weight:700;
-
     color:var(--text-color);
-
     line-height:1.2;
 
 }
 
 .logo-subtitle{
-
     font-size:12px;
-
     color:var(--text-light);
-
 }
 
 /* ==========================================
    NAVIGATION
 ========================================== */
-
 .header-nav{
-
     display:flex;
-
     gap:8px;
-
     align-items:center;
-
 }
 
 .nav-item{
-
     padding:10px 14px;
-
     border-radius:12px;
-
     color:var(--text-light);
-
     font-size:14px;
-
     font-weight:600;
-
     transition:var(--transition-fast);
-
 }
 
 .nav-item:hover{
-
     background:#F3F4F6;
-
     color:var(--primary-color);
-
 }
 
 /* ==========================================
    ACTIVE PAGE
 ========================================== */
-
 .nav-item.active{
-
     background:var(--primary-color);
-
     color:#FFFFFF;
-
 }
 
 /* ==========================================
    ICON BUTTON
 ========================================== */
-
 .icon-button{
-
     width:42px;
-
     height:42px;
-
     border-radius:50%;
-
     display:flex;
-
     justify-content:center;
-
     align-items:center;
-
     transition:var(--transition-fast);
-
 }
 
 .icon-button:hover{
-
     background:#F3F4F6;
-
 }
 
 /* ==========================================
@@ -198,197 +128,115 @@
 ========================================== */
 
 .header-user{
-
     display:flex;
-
     align-items:center;
-
     gap:10px;
 
 }
 
 .user-avatar{
-
     width:42px;
-
     height:42px;
-
     border-radius:50%;
-
     background:var(--primary-color);
-
     color:#FFFFFF;
-
     display:flex;
-
     justify-content:center;
-
     align-items:center;
-
     font-size:16px;
-
     font-weight:700;
-
 }
 
 .user-name{
-
     font-size:14px;
-
     font-weight:600;
-
     color:var(--text-color);
-
 }
 
 /* ==========================================
    PAGE NAVIGATION
 ========================================== */
-
 .page-navigation{
-
     display:flex;
-
     overflow-x:auto;
-
     gap:10px;
-
     padding:14px 18px;
-
     border-top:1px solid var(--border-color);
-
     background:var(--surface-color);
-
     scrollbar-width:none;
-
 }
 
 .page-navigation::-webkit-scrollbar{
-
     display:none;
-
 }
 
 .page-link{
-
     flex-shrink:0;
-
     padding:10px 18px;
-
     border-radius:999px;
-
     background:#F3F4F6;
-
     color:var(--text-light);
-
     font-size:14px;
-
     font-weight:600;
-
     transition:var(--transition-fast);
-
 }
 
 .page-link:hover{
-
     background:#EDE9FE;
-
     color:var(--primary-color);
-
 }
 
 .page-link.active{
-
     background:var(--primary-color);
-
     color:#FFFFFF;
-
 }
 
 /* ==========================================
    NOTIFICATION BADGE
 ========================================== */
-
 .notification{
-
     position:relative;
-
 }
 
 .notification::after{
-
     content:"";
-
     position:absolute;
-
     top:4px;
-
     right:4px;
-
     width:10px;
-
     height:10px;
-
     background:var(--danger-color);
-
     border-radius:50%;
-
     border:2px solid #FFFFFF;
-
 }
 
 /* ==========================================
    MOBILE
 ========================================== */
-
 @media(max-width:430px){
-
     .header-container{
-
         padding:14px 16px;
-
     }
-
     .logo-circle{
-
         width:40px;
-
         height:40px;
-
         font-size:18px;
-
     }
-
     .logo-title{
-
         font-size:16px;
-
     }
-
     .logo-subtitle{
-
         font-size:11px;
-
     }
-
     .user-name{
-
         display:none;
-
     }
-
     .nav-item{
-
         padding:8px 12px;
-
         font-size:13px;
-
     }
-
     .page-navigation{
-
         padding:12px 14px;
-
     }
 
 }
@@ -396,43 +244,26 @@
 /* ==========================================
    TABLET
 ========================================== */
-
 @media(min-width:768px){
-
     .header-container{
-
         padding:18px 24px;
-
     }
-
 }
 
 /* ==========================================
    ANIMATION
 ========================================== */
-
 .app-header{
-
     animation:headerFade .3s ease;
-
 }
 
 @keyframes headerFade{
-
     from{
-
         opacity:0;
-
         transform:translateY(-10px);
-
     }
-
     to{
-
         opacity:1;
-
         transform:translateY(0);
-
     }
-
 }
