@@ -44,7 +44,7 @@ window.addEventListener("load", function () {
 			drawer.classList.add("active");
 		}
 		if(overlay){
-			drawer.classList.add("active");
+			overlay.classList.add("active");
 		}
     }
 
@@ -53,7 +53,7 @@ window.addEventListener("load", function () {
 			drawer.classList.remove("active");
 		}
 		if(overlay){
-			drawer.classList.remove("active");
+			overlay.classList.remove("active");
 		}
     }
 
@@ -116,7 +116,7 @@ window.addEventListener("load", function () {
     }
 
     // =====================================================
-    // 4. Generate Humans and Random Bots
+    // 4. Generate Humans and Capacity-Limited Bots
     // =====================================================
     function createStudyPeople() {
         const stage = document.getElementById("studyRoomStage");
@@ -126,12 +126,20 @@ window.addEventListener("load", function () {
             return;
         }
 
-        // Clear previous characters before generating new ones.
+        // Clear the floor and any previously generated virtual roster entries.
         stage.replaceChildren();
+        const memberList = document.querySelector(".member-list");
+        if (memberList) {
+            memberList.querySelectorAll(
+                ".member-item[data-participant-type='bot']"
+            ).forEach(function (botItem) {
+                botItem.remove();
+            });
+        }
 
-        // Find actual human members rendered in the JSP.
+        // Only database-backed participants count as real members/capacity usage.
         const humanElements = document.querySelectorAll(
-            ".member-list .member-item[data-user-id]"
+            ".member-list .member-item[data-user-id][data-participant-type='human']"
         );
 
         humanElements.forEach(function (member) {
@@ -142,20 +150,54 @@ window.addEventListener("load", function () {
             });
         });
 
-        // Generate 3–7 bots.
-        const botCount = Math.floor(Math.random() * 5) + 3;
+        // Virtual bots are only created for genuinely empty room slots.
+        const capacityValue = Number(stage.dataset.roomCapacity);
+        const hasKnownCapacity = Number.isFinite(capacityValue) && capacityValue >= 0;
+        const remainingCapacity = hasKnownCapacity
+            ? Math.max(0, Math.floor(capacityValue) - humanElements.length)
+            : 0;
+        const desiredBotCount = Math.floor(Math.random() * 5) + 3; // 3–7
+        const botCount = Math.min(desiredBotCount, remainingCapacity);
 
-        const botIcons = ["🤖", "👩‍💻", "🧑‍🎓"];
+        const candidateBotNames = [
+            "yuki_07", "haruto24", "sakura_k", "aki_2026",
+            "nao_study", "rin_03", "kei_18", "mio_27",
+            "tomo_11", "kota_05", "hana_09", "ren_study"
+        ];
+        const usedNames = new Set();
+        humanElements.forEach(function (member) {
+            if (member.dataset.userId) {
+                usedNames.add(member.dataset.userId.toLowerCase());
+            }
+        });
 
-        for (let i = 1; i <= botCount; i++) {
-            const randomIcon =
-                botIcons[Math.floor(Math.random() * botIcons.length)];
+        const availableBotNames = candidateBotNames.filter(function (name) {
+            return !usedNames.has(name.toLowerCase());
+        });
+
+        for (let i = 0; i < botCount; i++) {
+            let botName;
+            if (availableBotNames.length > 0) {
+                const nameIndex = Math.floor(Math.random() * availableBotNames.length);
+                botName = availableBotNames.splice(nameIndex, 1)[0];
+            } else {
+                do {
+                    botName = "study_user_" + Math.floor(100 + Math.random() * 900);
+                } while (usedNames.has(botName.toLowerCase()));
+            }
+            usedNames.add(botName.toLowerCase());
 
             addPerson(stage, {
                 type: "bot",
-                name: "Study Bot " + i,
-                icon: randomIcon
+                name: botName,
+                icon: "👤"
             });
+
+            // Add bots to the same visible roster as humans, styled identically.
+            // They remain virtual participants and are not written to the database.
+            if (memberList) {
+                addBotToMemberList(memberList, botName);
+            }
         }
 
         console.log(
@@ -163,11 +205,57 @@ window.addEventListener("load", function () {
             humanElements.length,
             "human(s),",
             botCount,
-            "bot(s)"
+            "bot(s),",
+            remainingCapacity,
+            "available slot(s)"
         );
 
-        // Reapply the currently selected filter to newly generated people.
         applyPersonFilter();
+    }
+
+    // Add one bot to the visible member drawer using the same DOM structure as a human.
+    function addBotToMemberList(memberList, botName) {
+        const emptyPlaceholder = memberList.querySelector("[data-empty-placeholder='true']");
+        if (emptyPlaceholder) {
+            emptyPlaceholder.remove();
+        }
+
+        const item = document.createElement("div");
+        item.className = "member-item";
+        item.dataset.userId = botName;
+        item.dataset.participantType = "bot";
+        item.dataset.icon = "👤";
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.textContent = botName.substring(0, 1);
+
+        const info = document.createElement("div");
+        info.className = "member-info";
+
+        const name = document.createElement("div");
+        name.className = "member-name";
+        name.dataset.baseName = botName;
+        name.textContent = botName;
+
+        const status = document.createElement("div");
+        const onBreak = Math.random() < 0.2;
+        status.className = "member-status " + (onBreak ? "break" : "studying");
+        status.textContent = onBreak ? "● 休憩中" : "● 学習中";
+
+        info.append(name, status);
+        item.append(avatar, info);
+
+        // Mix the bot into the roster instead of clustering all bots at the end.
+        const existingParticipants = Array.from(
+            memberList.querySelectorAll(".member-item[data-user-id]")
+        );
+        const insertionIndex = Math.floor(Math.random() * (existingParticipants.length + 1));
+        if (insertionIndex >= existingParticipants.length) {
+            memberList.appendChild(item);
+        } else {
+            memberList.insertBefore(item, existingParticipants[insertionIndex]);
+        }
     }
 
     // =====================================================
@@ -185,6 +273,7 @@ window.addEventListener("load", function () {
 
         const name = document.createElement("div");
         name.className = "study-person-name";
+        name.dataset.baseName = person.name;
         name.textContent = person.name;
 
         element.append(avatar, name);
@@ -215,9 +304,40 @@ window.addEventListener("load", function () {
                         person.dataset.type === activeFilter;
 
                     person.classList.toggle("hidden-person", !matches);
+
+                    const name = person.querySelector(".study-person-name");
+                    if (name) {
+                        const baseName = name.dataset.baseName || name.textContent;
+                        // The bot is disclosed only after the Bot button is pressed.
+                        name.textContent = activeFilter === "bot" && person.dataset.type === "bot"
+                            ? "BOT · " + baseName
+                            : baseName;
+                    }
                 }
             );
         }
+
+        // Match the roster filter to the room-floor filter. This avoids revealing
+        // bots by comparing the floor with a drawer that contains a different set.
+        document.querySelectorAll(
+            ".member-list .member-item[data-participant-type]"
+        ).forEach(function (item) {
+            const matches = activeFilter === null || item.dataset.participantType === activeFilter;
+            item.classList.toggle("hidden-member", !matches);
+        });
+
+        // Keep the roster visually natural by default. The Bot filter temporarily
+        // identifies bot entries in both the room and the member drawer.
+        document.querySelectorAll(
+            ".member-list .member-item[data-participant-type='bot'] .member-name"
+        ).forEach(function (name) {
+            const currentName = name.textContent || "";
+            const baseName = name.dataset.baseName || (currentName.indexOf("BOT · ") === 0
+                ? currentName.substring(6)
+                : currentName);
+            name.dataset.baseName = baseName;
+            name.textContent = activeFilter === "bot" ? "BOT · " + baseName : baseName;
+        });
 
         // Highlight only the active button.
         if (humanButton) {

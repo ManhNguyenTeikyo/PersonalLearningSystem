@@ -88,6 +88,7 @@ public class StudyRoomController {
         model.addAttribute("roomName",room.getRoomName());
         model.addAttribute("roomType","同期部屋");
         model.addAttribute("roomId",roomId);
+        model.addAttribute("roomCapacity", room.getCapacity());
         model.addAttribute("members",members);
         model.addAttribute("remainTime",remainTime);
         model.addAttribute("currentUserId",user.getUserId());

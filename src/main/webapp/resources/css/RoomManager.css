@@ -1,149 +1,182 @@
 @charset "UTF-8";
 
-@charset "UTF-8";
-
-/* ==============================
-   Page
-============================== */
+/* 管理画面も共通 app.css の色・カード・ボタンを使用する */
 .manager-page {
-	width: 100vw;
-	height: 100vh;
-	background: #C8EFFC;
-	display: flex;
-	justify-content: center;
-	align-items: center;
+    padding-bottom: 32px;
 }
 
-.manager-container {
-	width: 390px;
-	height: 844px;
-	background: #C8EFFC;
-	overflow: hidden;
-	position: relative;
+.manager-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 4px 0 20px;
 }
 
-/* ==============================
-   Header
-============================== */
-.manager-header {
-	text-align: center;
-	border-bottom: 2px solid #222;
-	padding: 35px 0 25px;
+.manager-list-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-color);
 }
 
-.manager-header h1 {
-	margin: 0;
-	font-size: 32px;
-	font-weight: 800;
-	color: #000;
+.manager-list-heading p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-light);
 }
 
-.manager-header p {
-	margin-top: 18px;
-	font-size: 23px;
-	font-weight: 700;
-	color: #B7B7B7;
+.manager-toolbar form,
+.manager-room-actions form,
+.manager-footer form {
+    margin: 0;
 }
 
-/* ==============================
-   Room Panel
-============================== */
-.room-panel {
-	margin: 15px;
-	padding: 15px;
-	border: 2px solid #4CAF50;
-	background: white;
+.manager-toolbar .btn {
+    white-space: nowrap;
 }
 
-.room-panel-header {
-	height: 82px;
-	border: 2px solid #4CAF50;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 0 10px;
-}
-
-.room-panel-header h2 {
-	font-size: 25px;
-	font-weight: 400;
-}
-
-/* Add Button */
-.add-button {
-	width: 180px;
-	height: 45px;
-	border: none;
-	border-radius: 10px;
-	background: #7BC5E8;
-	font-size: 22px;
-	color: #333;
-}
-
-/* ==============================
-   Room Card
-============================== */
-.room-list {
-	margin-top: 30px;
-	display: flex;
-	flex-direction: column;
-	gap: 18px;
+.manager-room-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .manager-room-card {
-	height: 98px;
-	border: 2px solid #4CAF50;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 0 10px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px;
+}
+
+.manager-room-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.manager-room-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
 }
 
 .manager-room-name {
-	font-size: 23px;
-	color: #333;
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 18px;
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-color);
 }
 
-.room-actions {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
+.manager-room-title-row .badge {
+    padding: 4px 9px;
+    font-size: 11px;
 }
 
-.room-actions form {
-	margin: 0;
+.manager-room-time {
+    margin: 10px 0 14px;
+    color: var(--text-light);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
 }
 
-.edit-button, .delete-button {
-	width: 115px;
-	height: 34px;
-	background: white;
-	border-radius: 7px;
-	font-size: 20px;
+.manager-room-time span {
+    margin-right: 4px;
+    color: var(--primary-color);
 }
 
-.edit-button {
-	border: 2px solid #7BC5E8;
-	color: #555;
+.manager-capacity-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-light);
 }
 
-.delete-button {
-	border: 2px solid red;
-	color: #555;
+.manager-capacity-row strong {
+    color: var(--text-color);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
 }
 
-/* ==============================
-   Logout
-============================== */
-.logout-button {
-	position: absolute;
-	right: 15px;
-	bottom: 0;
-	width: 155px;
-	height: 45px;
-	border: none;
-	border-radius: 10px 0 0 0;
-	background: #7BC5E8;
-	font-size: 22px;
-	color: #333;
+.manager-room-actions {
+    display: flex;
+    flex: 0 0 94px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+}
+
+.manager-room-actions .btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 10px;
+    font-size: 13px;
+}
+
+.manager-room-actions .btn-danger {
+    background: #fff;
+    color: var(--danger-color, #DC2626);
+    border: 1px solid #FCA5A5;
+}
+
+.manager-room-actions .btn-danger:hover {
+    background: #FEE2E2;
+}
+
+.manager-empty-state {
+    margin-top: 4px;
+}
+
+.manager-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+}
+
+.manager-logout-button {
+    min-width: 140px;
+}
+
+@media (max-width: 520px) {
+    .manager-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .manager-toolbar form,
+    .manager-toolbar form .btn {
+        width: 100%;
+    }
+
+    .manager-room-card {
+        flex-direction: column;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .manager-room-actions {
+        flex: 0 0 auto;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .manager-room-actions form {
+        flex: 1 1 0;
+    }
+
+    .manager-room-actions .btn {
+        width: 100%;
+    }
+
+    .manager-footer form,
+    .manager-logout-button {
+        width: 100%;
+    }
 }

@@ -206,6 +206,13 @@
 .member-list {
 	padding: 16px;
 	padding-bottom: 100px;
+	max-height: calc(100vh - 190px);
+	box-sizing: border-box;
+	overflow-y: auto;
+}
+
+.member-item.hidden-member {
+	display: none;
 }
 
 .member-item {

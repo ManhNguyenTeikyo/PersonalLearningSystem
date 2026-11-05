@@ -24,12 +24,12 @@
         </a>
 
         <!-- 非同期部屋 -->
-        <a href="${pageContext.request.contextPath}/asyncRoom" 
-           id="asyncStudyRoomLink"
-           class="page-link ${activePage == 'async' ? 'active' : ''}">
-            非同期部屋
-        </a>
-
+		<a href="${pageContext.request.contextPath}/asyncRoom"
+		   id="asyncStudyRoomLink"
+		   class="page-link ${activePage == 'async' ? 'active' : ''}"
+		   onclick="openGoalModal('','async'); return false;">
+		    非同期部屋
+		</a>
 
         <!-- 学習履歴 -->
         <a href="${pageContext.request.contextPath}/history"
@@ -37,4 +37,5 @@
             学習履歴記録
         </a>
     </nav>
+ 
 </header>

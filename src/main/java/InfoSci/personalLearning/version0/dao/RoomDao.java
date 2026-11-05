@@ -257,9 +257,18 @@ public class RoomDao {
             return false;
         }
         LocalTime now = LocalTime.now();
-        LocalTime joinStart =
-                room.getStartTime().minusMinutes(5);
+        LocalTime joinStart = room.getStartTime().minusMinutes(5);
+        LocalTime joinEnd = room.getStartTime().plusMinutes(180);
+//        return !now.isBefore(joinStart)
+//                && now.isBefore(joinEnd);
+        // Normal join window
+        if (joinStart.isBefore(joinEnd)) {
+            return !now.isBefore(joinStart)
+                    && now.isBefore(joinEnd);
+        }
+
+        // Join window crosses midnight
         return !now.isBefore(joinStart)
-                && now.isBefore(room.getStartTime().plusMinutes(10));
+                || now.isBefore(joinEnd);
     }
 }

@@ -388,6 +388,7 @@ function updateRoomStatuses() {
  const roomCards = document.querySelectorAll(".room-card");
  roomCards.forEach(card => {
      const startTime = card.dataset.startTime;
+     console.log(startTime);
      const endTime = card.dataset.endTime;
      const capacity = parseInt(card.dataset.capacity, 10);
      const currentUsers = parseInt(card.dataset.currentUsers, 10);
@@ -395,11 +396,14 @@ function updateRoomStatuses() {
          return;
      }
      const startMinutes = timeToMinutes(startTime);
-     const endMinutes = timeToMinutes(endTime);
      const joinStartMinutes = startMinutes - 5;
+     const joinEndMinutes = startMinutes + 180;    
      const status = card.querySelector(".room-status");
      const button = card.querySelector(".join-button");
 
+     console.log(joinStartMinutes);
+     console.log(currentMinutes);
+     console.log(joinEndMinutes);
      /* ============================
         Full
         ============================ */
@@ -419,13 +423,14 @@ function updateRoomStatuses() {
         ============================ */
      if (
          currentMinutes >= joinStartMinutes &&
-         currentMinutes < startMinutes
+         currentMinutes < joinEndMinutes
      ) {
          status.textContent = "入室可能";
          status.className = "room-status badge badge-success";
          button.disabled = false;
          button.textContent = "入室";
          button.className = "btn btn-primary join-button";
+         console.log("updateRoomStatuses Timing is running");	
          return;
      }
 
@@ -453,7 +458,7 @@ setInterval(updateRoomStatuses, 1000);
 Goal Selection Modal
 ============================ */
 
-function openGoalModal(roomId) {
+function openGoalModal(roomId="",roomType="sync") {
     const modal = document.getElementById("goalModal");
     const roomIdInput = document.getElementById("selectedRoomId");
 
@@ -461,13 +466,29 @@ function openGoalModal(roomId) {
         return;
     }
 
-    // Restore synchronous room joining
-    goalSelectionForm.action =
-        "${pageContext.request.contextPath}/joinRoom";
+ // Set the destination based on the room type
+    if (roomType === "async") {
+        goalSelectionForm.action =
+            "${pageContext.request.contextPath}/joinAsyncRoom";
+        roomIdInput.disabled = true;
+    } else {
+        goalSelectionForm.action =
+            "${pageContext.request.contextPath}/joinRoom";
+        roomIdInput.disabled = false;
+    }
 
+ 	// Set the room ID passed to this function
     roomIdInput.value = roomId;
+
+    // Keep the room ID enabled so it gets submitted
     roomIdInput.disabled = false;
 
+    goalSelectionForm
+    .querySelectorAll('input[name="goalId"]')
+    .forEach(input => {
+        input.checked = false;
+    });
+    
     modal.classList.add("show");
     document.body.classList.add("modal-open");
 }
@@ -481,62 +502,6 @@ function closeGoalModal() {
     }
 }	
 
-/* ============================
-Async Room Goal Modal
-============================ */
-
-const asyncStudyRoomLink =
- document.getElementById("asyncStudyRoomLink");
-
-const goalSelectionForm =
- document.getElementById("goalSelectionForm");
-
-const selectedRoomId =
- document.getElementById("selectedRoomId");
-
-if (asyncStudyRoomLink && goalSelectionForm && selectedRoomId) {
-
- asyncStudyRoomLink.addEventListener("click", async function(event) {
-     event.preventDefault();
-
-     try {
-         // Get the actual asynchronous room ID from the server
-         const response = await fetch(
-             "${pageContext.request.contextPath}/asyncRoomInfo"
-         );
-
-         if (!response.ok) {
-             throw new Error("Failed to retrieve asynchronous room");
-         }
-
-         const data = await response.json();
-
-         if (!data.roomId) {
-             alert("非同期部屋を取得できませんでした。");
-             return;
-         }
-
-         // Configure the form for asynchronous room joining
-         goalSelectionForm.action =
-             "${pageContext.request.contextPath}/joinAsyncRoom";
-
-         selectedRoomId.value = data.roomId;
-         selectedRoomId.disabled = false;
-
-         // Display the existing goal modal
-         const modal = document.getElementById("goalModal");
-
-         if (modal) {
-             modal.classList.add("show");
-             document.body.classList.add("modal-open");
-         }
-
-     } catch (error) {
-         console.error(error);
-         alert("非同期部屋の情報を取得できませんでした。");
-     }
- });
-}
 </script>
 </body>
 </html>

@@ -20,7 +20,7 @@
     <div class="study-background">
         <div class="background-overlay"></div>
         
-        <div id="studyRoomStage" class="study-room-stage">
+        <div id="studyRoomStage" class="study-room-stage" data-room-capacity="<c:out value='${roomCapacity}'/>">
 	        	<!-- People and bots -->
 	    </div>
        
@@ -112,6 +112,7 @@
                     items="${members}">
                     <div class="member-item"
                     	data-user-id="<c:out value='${member.user.userId}'/>"
+     					data-participant-type="human"
      					data-icon="👤">
                         <!-- Avatar -->
                         <div class="avatar">
@@ -149,7 +150,7 @@
                 </c:forEach>
             </c:when>
             <c:otherwise>
-                <div class="member-item">
+                <div class="member-item" data-empty-placeholder="true">
                     <div class="member-info">
                         <div class="member-name">
                             メンバーはいません
