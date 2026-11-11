@@ -485,3 +485,202 @@ to {
         width: 88px;
     }
 }
+
+/* =================================
+   Goal Selection Modal
+   ================================= */
+
+.goal-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Modal visible */
+
+.goal-modal.show {
+    display: flex;
+}
+
+
+/* Background */
+
+.goal-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* Modal box */
+
+.goal-modal-content {
+    position: relative;
+    width: calc(100% - 40px);
+    max-width: 420px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    box-sizing: border-box;
+    z-index: 10000;
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.25);
+    animation:
+        goalModalAppear 0.2s ease;
+}
+
+/* Animation */
+@keyframes goalModalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95)
+                   translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1)
+                   translateY(0);
+    }
+}
+
+
+/* Header */
+.goal-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+
+.goal-modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Close button */
+.goal-modal-close {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    line-height: 1;
+    color: #777;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.goal-modal-close:hover {
+    color: #333;
+}
+
+
+/* Description */
+.goal-modal-description {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: #777;
+}
+
+/* Goal list */
+.goal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Goal */
+.goal-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+
+/* Radio */
+.goal-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+
+/* Selected goal */
+.goal-option:has(
+    input[type="radio"]:checked
+) {
+    border-color: #4a90e2;
+    background: #f0f7ff;
+}
+
+
+/* Goal text */
+.goal-option-content {
+    flex: 1;
+}
+
+
+.goal-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.goal-time {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #888;
+}
+
+
+/* Buttons */
+.goal-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+.goal-modal-actions button {
+    flex: 1;
+}
+
+
+/* No goal */
+.no-goal-message {
+    padding: 20px;
+    text-align: center;
+    color: #777;
+}
+
+
+.no-goal-message a {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+
+/* Prevent background scrolling */
+body.modal-open {
+    overflow: hidden;
+}

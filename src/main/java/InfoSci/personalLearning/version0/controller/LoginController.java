@@ -1,7 +1,5 @@
 package InfoSci.personalLearning.version0.controller;
 
-import java.util.List;
-
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,12 +9,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import InfoSci.personalLearning.version0.dao.RoomDao;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import InfoSci.personalLearning.version0.dao.RoomMemberDao;
-import InfoSci.personalLearning.version0.dao.StudySessionDao;
 import InfoSci.personalLearning.version0.dao.UserDao;
-import InfoSci.personalLearning.version0.entity.Room;
-import InfoSci.personalLearning.version0.entity.StudySession;
 import InfoSci.personalLearning.version0.entity.User;
 
 @Controller
@@ -25,8 +20,9 @@ public class LoginController {
     @Autowired
     private UserDao userDao;
 
-    private RoomDao dao = new RoomDao();
-
+    private final BCryptPasswordEncoder passwordEncoder =
+            new BCryptPasswordEncoder();
+    
     @GetMapping("/")
     public String home() {
         return "redirect:/login";
@@ -49,12 +45,12 @@ public class LoginController {
 
         if (user == null) {
             // User does not exist: create a new account
-            User newUser = new User(userId, password, "USER");
+            String passwordHash = passwordEncoder.encode(password);
+            User newUser = new User(userId,passwordHash,"USER");
             boolean success = userDao.insertUser(newUser);
 
             if (!success) {
-                model.addAttribute("errorMessage",
-                        "ユーザー登録に失敗しました。もう一度お試しください。");
+                model.addAttribute("errorMessage","ユーザー登録に失敗しました。もう一度お試しください。");
                 return "login";
             }
 
@@ -64,18 +60,28 @@ public class LoginController {
         }
 
         // User exists: verify password
-        if (!password.equals(user.getPassword())) {
-            model.addAttribute("errorMessage","ユーザIDまたはパスワードが一致しません。");
+        if (!passwordEncoder.matches(password,user.getPassword())) {
+            model.addAttribute("errorMessage","ログインに失敗しました");
             return "login";
         }
 
-        // Login successful
+        // ログイン成功
         session.setAttribute("user", user);
 
+        // 管理者
         if ("ADMIN".equals(user.getRole())) {
             return "redirect:/roomManager";
         }
-        return "redirect:/syncRooms";
+
+        // 学習者
+        if ("USER".equals(user.getRole())) {
+            return "redirect:/syncRooms";
+        }
+
+        // 不正なロールの場合
+        session.invalidate();
+        model.addAttribute("errorMessage","ログインに失敗しました");
+        return "login";
     }
     
     /**
@@ -85,31 +91,9 @@ public class LoginController {
     public String logout(HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user != null) {
-            String userId = user.getUserId();
-
-            // Save any still-running study session before logging out.
-            StudySessionDao studySessionDao = new StudySessionDao();
-            List<StudySession> sessions = studySessionDao.getSessionsByUser(userId);
-            if (sessions != null) {
-                for (StudySession studySession : sessions) {
-                    if (studySession != null && studySession.getEndTime() == null
-                            && studySession.getSessionId() != null) {
-                        studySessionDao.endSession(studySession.getSessionId());
-                    }
-                }
-            }
-
-            // Remove the user from any room they left open in another tab.
+            // Close any active study sessions and mark every active room membership left.
             RoomMemberDao roomMemberDao = new RoomMemberDao();
-            List<Room> rooms = dao.getRoomList();
-            if (rooms != null) {
-                for (Room room : rooms) {
-                    if (room != null && room.getRoomId() != null
-                            && roomMemberDao.isAlreadyJoined(room.getRoomId(), userId)) {
-                        roomMemberDao.leaveRoom(room.getRoomId(), userId);
-                    }
-                }
-            }
+            roomMemberDao.leaveAllRoomsForUser(user.getUserId());
         }
 
         session.invalidate();

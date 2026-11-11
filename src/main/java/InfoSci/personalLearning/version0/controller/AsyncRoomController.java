@@ -12,11 +12,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import InfoSci.personalLearning.version0.dao.RoomDao;
 import InfoSci.personalLearning.version0.dao.RoomMemberDao;
 import InfoSci.personalLearning.version0.dao.StudyGoalDao;
-import InfoSci.personalLearning.version0.dao.StudySessionDao;
 import InfoSci.personalLearning.version0.entity.Room;
 import InfoSci.personalLearning.version0.entity.RoomMember;
 import InfoSci.personalLearning.version0.entity.StudyGoal;
-import InfoSci.personalLearning.version0.entity.StudySession;
 import InfoSci.personalLearning.version0.entity.User;
 
 @Controller
@@ -25,7 +23,6 @@ public class AsyncRoomController {
     private RoomDao roomDao = new RoomDao();
     private RoomMemberDao roomMemberDao = new RoomMemberDao();
     private StudyGoalDao studyGoalDao = new StudyGoalDao();
-    private StudySessionDao studySessionDao = new StudySessionDao();
     
     // =========================================
     // 非同期部屋に参加
@@ -41,6 +38,7 @@ public class AsyncRoomController {
         }
 
         String userId = user.getUserId();
+        roomMemberDao.expireStaleMembers(60);
         Room room = roomDao.getAsyncRoom();
 
         if (room == null) {
@@ -57,6 +55,9 @@ public class AsyncRoomController {
         // Already joined
         if (roomMemberDao.isAlreadyJoined(roomId,userId)) {
             return "redirect:/asyncStudyRoom?roomId=" + roomId;
+        }
+        if (roomMemberDao.isJoinedAnyRoom(userId)) {
+            return "redirect:/syncRooms?error=already";
         }
 
         // Capacity
@@ -79,19 +80,11 @@ public class AsyncRoomController {
             return "redirect:/syncRooms?error=goal";
         }
 
-        // Join
-        boolean joined =roomMemberDao.joinRoom(user,room);
-
+        // RoomMember登録と最初のStudySession作成を同一トランザクションで実行。
+        // 定員・1ユーザー1部屋・目標の所有者もDAO内で再確認する。
+        boolean joined = roomMemberDao.joinRoomAndStartSession(user, room, goalId);
         if (!joined) {
             return "redirect:/syncRooms?error=join";
-        }
-
-        // Create first study session
-        StudySession studySession =studySessionDao.createSession(userId,roomId,goalId);
-
-        if (studySession == null) {
-            roomMemberDao.leaveRoom(roomId,userId);
-            return "redirect:/syncRooms?error=session";
         }
         return "redirect:/asyncStudyRoom?roomId=" + roomId;
     }
@@ -110,6 +103,7 @@ public class AsyncRoomController {
         }
 
         String userId = user.getUserId();
+        roomMemberDao.expireStaleMembers(60);
 
         Room room = roomDao.getRoom(roomId);
 
@@ -127,6 +121,9 @@ public class AsyncRoomController {
 
         List<RoomMember> members = roomMemberDao.getCurrentMembers(roomId);
         String currentStatus = roomMemberDao.getCurrentStatus(roomId,userId);
+        if (currentStatus == null) {
+            return "redirect:/asyncRoom";
+        }
         model.addAttribute("roomId", roomId);
         model.addAttribute("roomCapacity", room.getCapacity());
         model.addAttribute("members", members);
@@ -146,31 +143,19 @@ public class AsyncRoomController {
         }
 
         String userId = user.getUserId();
-        String currentStatus = roomMemberDao.getCurrentStatus(roomId,userId);
-
-        /*
-         * STUDYING → BREAK
-         */
-
-        if ("BREAK".equals(status) && "STUDYING".equals(currentStatus)) {
-            StudySession activeSession = studySessionDao.getActiveSession(userId,roomId);
-            if (activeSession != null) {
-                studySessionDao.endSession(activeSession.getSessionId());
-            }
-            roomMemberDao.updateStatus(roomId,userId,"BREAK");
+        roomMemberDao.expireStaleMembers(60);
+        Room room = roomDao.getRoom(roomId);
+        if (room == null || !"ASYNC".equals(room.getRoomType())
+                || !roomMemberDao.isAlreadyJoined(roomId, userId)) {
+            return "redirect:/syncRooms";
         }
-
-        /*
-         * BREAK → STUDYING
-         */
-        else if ("STUDYING".equals(status) && "BREAK".equals(currentStatus)) {
-            Integer goalId = studySessionDao.getLatestGoalId(userId,roomId);
-            if (goalId != null) {
-                StudySession newSession = studySessionDao.createSession(userId,roomId,goalId);
-                if (newSession != null) {
-                    roomMemberDao.updateStatus(roomId,userId,"STUDYING");
-                }
-            }
+        if (!"STUDYING".equals(status) && !"BREAK".equals(status)) {
+            return "redirect:/asyncStudyRoom?roomId=" + roomId;
+        }
+        // StudySessionの終了/再開とRoomMemberの状態更新を同一トランザクションで実行。
+        boolean updated = roomMemberDao.changeStatusWithSession(roomId, userId, status);
+        if (!updated) {
+            return "redirect:/asyncStudyRoom?roomId=" + roomId + "&error=status";
         }
         return "redirect:/asyncStudyRoom?roomId=" + roomId;
     }
@@ -189,16 +174,14 @@ public class AsyncRoomController {
         /*
          * End active study session
          */
-        StudySession activeSession = studySessionDao.getActiveSession(userId,roomId);
-
-        if (activeSession != null) {
-            studySessionDao.endSession(activeSession.getSessionId());
+        Room room = roomDao.getRoom(roomId);
+        if (room == null || !"ASYNC".equals(room.getRoomType())
+                || !roomMemberDao.isAlreadyJoined(roomId, userId)) {
+            return "redirect:/syncRooms";
         }
 
-        /*
-         * Leave room
-         */
-        roomMemberDao.leaveRoom(roomId,userId);
+        // DAO handles both STUDYING (finish session) and BREAK (no active session).
+        roomMemberDao.leaveRoom(roomId, userId);
         return "redirect:/syncRooms";
     }
 }

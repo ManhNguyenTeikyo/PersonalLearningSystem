@@ -85,9 +85,25 @@ window.addEventListener("load", function () {
                 end.setHours(
                     Number(parts[0]),
                     Number(parts[1]),
-                    0,
+                    parts[2] ? Number(parts[2]) : 0,
                     0
                 );
+
+                // A room whose end time is earlier than its start time crosses midnight.
+                if (window.roomStartTime) {
+                    const startParts = window.roomStartTime.split(":");
+                    const startMinutes = Number(startParts[0]) * 60 + Number(startParts[1]);
+                    const endMinutes = Number(parts[0]) * 60 + Number(parts[1]);
+                    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+                    const joinStartMinutes = (startMinutes + 1440 - 5) % 1440;
+                    const overnightRoom = endMinutes <= startMinutes;
+                    const preStartWindowCrossesMidnight = joinStartMinutes > startMinutes;
+                    if ((overnightRoom && nowMinutes >= endMinutes)
+                            || (!overnightRoom && preStartWindowCrossesMidnight
+                                && nowMinutes >= joinStartMinutes)) {
+                        end.setDate(end.getDate() + 1);
+                    }
+                }
 
                 let remainingSeconds = Math.floor(
                     (end.getTime() - now.getTime()) / 1000
@@ -266,6 +282,7 @@ window.addEventListener("load", function () {
 
         element.className = "study-person " + person.type;
         element.dataset.type = person.type;
+        element.dataset.userId = person.userId || person.name;
 
         const avatar = document.createElement("div");
         avatar.className = "study-avatar";
@@ -397,6 +414,190 @@ window.addEventListener("load", function () {
 
     // Initial state: neither Human nor Bot is selected.
     applyPersonFilter();
+
+    // =====================================================
+    // 8. Live room roster + heartbeat lease
+    // =====================================================
+    const configElement = document.getElementById("studyRoomConfig");
+    if (configElement) {
+        const roomId = configElement.dataset.roomId;
+        const roomType = configElement.dataset.roomType;
+        const currentUserId = configElement.dataset.currentUserId || "";
+        const contextPath = configElement.dataset.contextPath || "";
+        const membersUrl = contextPath + "/roomMembers?roomId=" + encodeURIComponent(roomId);
+        const heartbeatUrl = contextPath + "/roomHeartbeat";
+        let redirecting = false;
+
+        function redirectFromRoom(reason) {
+            if (redirecting) return;
+            redirecting = true;
+            const destination = roomType === "ASYNC" ? "/asyncRoom" : "/syncRooms";
+            const suffix = reason === "ended" ? "?error=ended" : "";
+            window.location.replace(contextPath + destination + suffix);
+        }
+
+        function createHumanRosterItem(member) {
+            const item = document.createElement("div");
+            item.className = "member-item";
+            item.dataset.userId = member.userId;
+            item.dataset.participantType = "human";
+            item.dataset.icon = "👤";
+
+            const avatar = document.createElement("div");
+            avatar.className = "avatar";
+            avatar.textContent = member.userId ? member.userId.substring(0, 1) : "?";
+
+            const info = document.createElement("div");
+            info.className = "member-info";
+
+            const name = document.createElement("div");
+            name.className = "member-name";
+            name.dataset.baseName = member.userId || "";
+            name.textContent = member.userId === currentUserId ? "あなた" : member.userId;
+
+            const status = document.createElement("div");
+            const onBreak = member.status === "BREAK";
+            status.className = "member-status " + (onBreak ? "break" : "studying");
+            status.textContent = onBreak ? "● 休憩中" : "● 学習中";
+
+            info.append(name, status);
+            item.append(avatar, info);
+            return item;
+        }
+
+        function updateLiveRoster(members) {
+            const memberList = document.querySelector(".member-list");
+            if (memberList) {
+                // Keep virtual bots unchanged; only replace database-backed members.
+                const botItems = Array.from(memberList.querySelectorAll(
+                    ".member-item[data-participant-type='bot']"
+                ));
+                memberList.replaceChildren();
+                members.forEach(function (member) {
+                    memberList.appendChild(createHumanRosterItem(member));
+                });
+                botItems.forEach(function (botItem) {
+                    memberList.appendChild(botItem);
+                });
+                if (members.length === 0 && botItems.length === 0) {
+                    const empty = document.createElement("div");
+                    empty.className = "member-item";
+                    empty.dataset.emptyPlaceholder = "true";
+                    const info = document.createElement("div");
+                    info.className = "member-info";
+                    const label = document.createElement("div");
+                    label.className = "member-name";
+                    label.textContent = "メンバーはいません";
+                    info.appendChild(label);
+                    empty.appendChild(info);
+                    memberList.appendChild(empty);
+                }
+            }
+
+            // Keep existing human avatars in place; add newcomers and remove leavers.
+            const stage = document.getElementById("studyRoomStage");
+            if (stage) {
+                const incoming = new Set(members.map(function (member) { return member.userId; }));
+                stage.querySelectorAll(".study-person.human").forEach(function (person) {
+                    if (!incoming.has(person.dataset.userId)) {
+                        person.remove();
+                    }
+                });
+                const existing = new Set();
+                stage.querySelectorAll(".study-person.human").forEach(function (person) {
+                    existing.add(person.dataset.userId);
+                });
+                members.forEach(function (member) {
+                    if (!existing.has(member.userId)) {
+                        addPerson(stage, {
+                            type: "human",
+                            userId: member.userId,
+                            name: member.userId,
+                            icon: "👤"
+                        });
+                    }
+                });
+            }
+            applyPersonFilter();
+        }
+
+        function updateOwnStatus(status) {
+            if (status !== "STUDYING" && status !== "BREAK") return;
+            const switchElement = document.getElementById("statusSwitch");
+            const studyButtonElement = document.getElementById("studyButton");
+            const breakButtonElement = document.getElementById("breakButton");
+            if (switchElement) switchElement.classList.toggle("break", status === "BREAK");
+            if (studyButtonElement) studyButtonElement.classList.toggle("active", status === "STUDYING");
+            if (breakButtonElement) breakButtonElement.classList.toggle("active", status === "BREAK");
+        }
+
+        function refreshRoomMembers() {
+            fetch(membersUrl, {
+                method: "GET",
+                credentials: "same-origin",
+                cache: "no-store",
+                headers: { "Accept": "application/json" }
+            }).then(function (response) {
+                if (response.status === 401) {
+                    redirectFromRoom("login");
+                    return null;
+                }
+                if (!response.ok) throw new Error("roomMembers HTTP " + response.status);
+                return response.json();
+            }).then(function (data) {
+                if (!data || redirecting) return;
+                if (data.ended) {
+                    redirectFromRoom("ended");
+                    return;
+                }
+                if (!data.active) {
+                    redirectFromRoom("inactive");
+                    return;
+                }
+                updateLiveRoster(Array.isArray(data.members) ? data.members : []);
+                updateOwnStatus(data.currentStatus);
+            }).catch(function (error) {
+                // A temporary network failure should not immediately eject the user.
+                console.warn("Could not refresh room members:", error);
+            });
+        }
+
+        function sendRoomHeartbeat() {
+            const body = "roomId=" + encodeURIComponent(roomId);
+            fetch(heartbeatUrl, {
+                method: "POST",
+                credentials: "same-origin",
+                cache: "no-store",
+                headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+                body: body
+            }).then(function (response) {
+                if (response.status === 401) {
+                    redirectFromRoom("login");
+                    return null;
+                }
+                if (!response.ok) throw new Error("roomHeartbeat HTTP " + response.status);
+                return response.json();
+            }).then(function (data) {
+                if (data && data.active === false) {
+                    redirectFromRoom("inactive");
+                }
+            }).catch(function (error) {
+                // The server expires this membership if heartbeats stop for 60 seconds.
+                console.warn("Room heartbeat failed:", error);
+            });
+        }
+
+        refreshRoomMembers();
+        sendRoomHeartbeat();
+        window.setInterval(refreshRoomMembers, 5000);
+        window.setInterval(sendRoomHeartbeat, 15000);
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) {
+                sendRoomHeartbeat();
+                refreshRoomMembers();
+            }
+        });
+    }
 });
 
 

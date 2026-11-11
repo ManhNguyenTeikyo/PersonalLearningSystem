@@ -234,12 +234,21 @@
 	</div>
 </aside>
 
+<div id="studyRoomConfig" hidden
+     data-room-id="<c:out value='${roomId}'/>"
+     data-room-type="SYNC"
+     data-current-user-id="<c:out value='${currentUserId}'/>"
+     data-context-path="<c:out value='${pageContext.request.contextPath}'/>"
+     data-room-end-time="<c:out value='${roomEndTime}'/>"
+     data-room-start-time="<c:out value='${roomStartTime}'/>"></div>
 <script>
-	window.roomEndTime = "${roomEndTime}";
+    window.roomEndTime = "<c:out value='${roomEndTime}'/>";
+    window.roomStartTime = "<c:out value='${roomStartTime}'/>";
+    window.roomType = "同期部屋";
 </script>
 
 <script
-    src="${pageContext.request.contextPath}/resources/js/studyRoom.js">
+    src="${pageContext.request.contextPath}/resources/js/studyRoom.js?v=20261111-heartbeat">
 </script>
 </body>
 </html>

@@ -24,7 +24,7 @@
         </a>
 
         <!-- 非同期部屋 -->
-		<a href="${pageContext.request.contextPath}/asyncRoom"
+		<a href="${pageContext.request.contextPath}/joinAsyncRoom"
 		   id="asyncStudyRoomLink"
 		   class="page-link ${activePage == 'async' ? 'active' : ''}"
 		   onclick="openGoalModal('','async'); return false;">

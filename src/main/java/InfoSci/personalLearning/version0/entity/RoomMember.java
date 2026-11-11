@@ -33,6 +33,9 @@ public class RoomMember {
 
     @Column(name = "left_at")
     private LocalDateTime leftAt;
+    
+    @Column(name = "last_seen_at")
+    private LocalDateTime lastSeenAt;
 
     @Column(nullable = false)
     private String status;
@@ -78,6 +81,14 @@ public class RoomMember {
 
     public void setLeftAt(LocalDateTime leftAt) {
         this.leftAt = leftAt;
+    }
+    
+    public LocalDateTime getLastSeenAt() {
+        return lastSeenAt;
+    }
+
+    public void setLastSeenAt(LocalDateTime lastSeenAt) {
+        this.lastSeenAt = lastSeenAt;
     }
 
     public String getStatus() {

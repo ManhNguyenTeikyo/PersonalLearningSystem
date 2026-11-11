@@ -225,8 +225,16 @@
         </form>
     </div>
 </aside>
+<div id="studyRoomConfig" hidden
+     data-room-id="<c:out value='${roomId}'/>"
+     data-room-type="ASYNC"
+     data-current-user-id="<c:out value='${sessionScope.user.userId}'/>"
+     data-context-path="<c:out value='${pageContext.request.contextPath}'/>"></div>
+<script>
+    window.roomType = "非同期部屋";
+</script>
 <script
-    src="${pageContext.request.contextPath}/resources/js/studyRoom.js">
+    src="${pageContext.request.contextPath}/resources/js/studyRoom.js?v=20261111-heartbeat">
 </script>
 </body>
 </html>

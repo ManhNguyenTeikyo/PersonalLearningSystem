@@ -12,6 +12,7 @@
 <body>
 <div class="mobile-container">
     <jsp:include page="includes/header.jsp" />
+    <jsp:include page="includes/asyncGoalModal.jsp" />
     <main class="page history-page">
         <section class="history-header">
             <h2>📈 学習履歴</h2>
@@ -222,5 +223,8 @@
     });
 })();
 </script>
+
+<script src="${pageContext.request.contextPath}/resources/js/asyncGoalModal.js"></script>
+
 </body>
 </html>

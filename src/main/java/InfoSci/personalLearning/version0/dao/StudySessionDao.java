@@ -14,79 +14,61 @@ import InfoSci.personalLearning.version0.entity.StudyGoal;
 import InfoSci.personalLearning.version0.entity.StudySession;
 import InfoSci.personalLearning.version0.entity.User;
 
+/** DAO for study sessions. EntityManager instances are method-local and never shared. */
 public class StudySessionDao {
-    private EntityManagerFactory emf;
-    private EntityManager manager;
 
-    /**
-     * EntityManagerを作成
-     */
-    private void createManager() {
-        emf = Persistence.createEntityManagerFactory("Project");
-        manager = emf.createEntityManager();
+    private EntityManagerFactory openFactory() {
+        return Persistence.createEntityManagerFactory("Project");
     }
 
-    
-    /**
-     * EntityManagerを閉じる
-     */
-    private void closeManager() {
-        if (manager != null && manager.isOpen()) {
-            try {
+    private void close(EntityManagerFactory emf, EntityManager manager) {
+        try {
+            if (manager != null && manager.isOpen()) {
                 manager.close();
-                if (emf != null && emf.isOpen()) {
-                    emf.close();
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
             }
-            manager = null;
-            emf = null;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        try {
+            if (emf != null && emf.isOpen()) {
+                emf.close();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
-    
-    /**
-     * 学習セッションを開始する
-     *
-     * @param user 学習するユーザー
-     * @param room 学習部屋
-     * @param goal 学習目標
-     * @return 作成されたStudySession
-     */
-    public StudySession createSession(
-            String userId,
-            Long roomId,
-            int goalId) {
-
-        System.err.println("========== CREATE SESSION START ==========");
-        System.err.println("userId = " + userId);
-        System.err.println("roomId = " + roomId);
-        System.err.println("goalId = " + goalId);
-
+    private void rollback(EntityManager manager) {
         try {
-            createManager();
-            System.err.println("EntityManager created.");
+            if (manager != null && manager.getTransaction().isActive()) {
+                manager.getTransaction().rollback();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Legacy standalone session creation. Do not call this for room entry or
+     * status transitions; those flows must use RoomMemberDao's atomic methods.
+     *
+     * @deprecated Use RoomMemberDao.joinRoomAndStartSession() for room entry and
+     *             RoomMemberDao.changeStatusWithSession() for status transitions.
+     */
+    @Deprecated
+    public StudySession createSession(String userId, Long roomId, int goalId) {
+        EntityManagerFactory emf = null;
+        EntityManager manager = null;
+        try {
+            emf = openFactory();
+            manager = emf.createEntityManager();
             manager.getTransaction().begin();
-            System.err.println("Transaction started.");
             User user = manager.find(User.class, userId);
             Room room = manager.find(Room.class, roomId);
             StudyGoal goal = manager.find(StudyGoal.class, goalId);
-            System.err.println("user = " + user);
-            System.err.println("room = " + room);
-            System.err.println("goal = " + goal);
-            if (user == null) {
-                System.err.println("ERROR: USER IS NULL");
-                manager.getTransaction().rollback();
-                return null;
-            }
-            if (room == null) {
-                System.err.println("ERROR: ROOM IS NULL");
-                manager.getTransaction().rollback();
-                return null;
-            }
-            if (goal == null) {
-                System.err.println("ERROR: GOAL IS NULL");
+            if (user == null || room == null || goal == null
+                    || goal.getUser() == null
+                    || !userId.equals(goal.getUser().getUserId())) {
                 manager.getTransaction().rollback();
                 return null;
             }
@@ -97,227 +79,146 @@ public class StudySessionDao {
             studySession.setStartTime(LocalDateTime.now());
             studySession.setEndTime(null);
             studySession.setStudyMinutes(0);
-            System.err.println("About to persist StudySession.");
             manager.persist(studySession);
-            System.err.println("Persist successful.");
             manager.getTransaction().commit();
-            System.err.println(
-                    "========== CREATE SESSION SUCCESS =========="
-                    + " sessionId = "
-                    + studySession.getSessionId());
             return studySession;
         } catch (Exception e) {
-            System.err.println("========== CREATE SESSION FAILED ==========");
             e.printStackTrace();
-            if (manager != null
-                    && manager.getTransaction().isActive()) {
-                manager.getTransaction().rollback();
-            }
+            rollback(manager);
             return null;
         } finally {
-            closeManager();
-            System.err.println("========== CREATE SESSION END ==========");
+            close(emf, manager);
         }
     }
-    
-    
-    /**
-     * 現在進行中の学習セッションを取得する
-     *
-     * endTimeがNULLのセッションを検索する
-     */
+
     @SuppressWarnings("unchecked")
-    public StudySession getActiveSession(
-            String userId,
-            Long roomId) {
+    public StudySession getActiveSession(String userId, Long roomId) {
+        EntityManagerFactory emf = null;
+        EntityManager manager = null;
         try {
-            createManager();
+            emf = openFactory();
+            manager = emf.createEntityManager();
             Query query = manager.createQuery(
-                    "SELECT s " +
-                    "FROM StudySession s " +
-                    "WHERE s.user.userId = :userId " +
-                    "AND s.room.roomId = :roomId " +
-                    "AND s.endTime IS NULL " +
-                    "ORDER BY s.startTime DESC"
-            );
+                    "SELECT s FROM StudySession s "
+                    + "WHERE s.user.userId = :userId AND s.room.roomId = :roomId "
+                    + "AND s.endTime IS NULL ORDER BY s.startTime DESC");
             query.setParameter("userId", userId);
             query.setParameter("roomId", roomId);
-            List<StudySession> sessions =
-                    query.getResultList();
-            if (sessions.isEmpty()) {
-                return null;
-            }
-            return sessions.get(0);
+            List<StudySession> sessions = query.getResultList();
+            return sessions.isEmpty() ? null : sessions.get(0);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         } finally {
-            closeManager();
+            close(emf, manager);
         }
     }
 
-    /**
-     * 学習セッションを終了する
-     *
-     * startTimeからendTimeまでの時間を計算し、
-     * studyMinutesに保存する。
-     */
+    /** End one session and persist its elapsed whole minutes. */
     public boolean endSession(Long sessionId) {
+        EntityManagerFactory emf = null;
+        EntityManager manager = null;
         try {
-            createManager();
+            emf = openFactory();
+            manager = emf.createEntityManager();
             manager.getTransaction().begin();
-            StudySession session =
-                    manager.find(
-                            StudySession.class,
-                            sessionId
-                    );
-            if (session == null) {
+            StudySession session = manager.find(StudySession.class, sessionId);
+            if (session == null || session.getEndTime() != null) {
                 manager.getTransaction().rollback();
                 return false;
             }
-            // すでに終了している場合
-            if (session.getEndTime() != null) {
-                manager.getTransaction().rollback();
-                return false;
-            }
-            LocalDateTime endTime =
-                    LocalDateTime.now();
+            LocalDateTime endTime = LocalDateTime.now();
             session.setEndTime(endTime);
-            /*
-             * 学習時間を計算
-             *
-             * 例:
-             * 15:00:00 → 15:37:30
-             * = 37分30秒
-             *
-             * 現在は「分」単位で保存するため
-             * 37分として保存する。
-             */
-            long seconds = Duration.between(
-                    session.getStartTime(),
-                    endTime
-            ).getSeconds();
-
-            int studyMinutes =
-                    (int) (seconds / 60);
-            session.setStudyMinutes(studyMinutes);
-            /*
-             * sessionはfind()で取得した
-             * managed entityなので、
-             * 通常はmerge()不要。
-             */
+            long seconds = Duration.between(session.getStartTime(), endTime).getSeconds();
+            session.setStudyMinutes((int) Math.max(0L, seconds / 60L));
             manager.getTransaction().commit();
             return true;
         } catch (Exception e) {
             e.printStackTrace();
-            if (manager != null
-                    && manager.getTransaction().isActive()) {
-                manager.getTransaction().rollback();
-            }
+            rollback(manager);
             return false;
         } finally {
-            closeManager();
+            close(emf, manager);
         }
     }
 
-    /**
-     * ユーザーの学習履歴を取得する
-     */
     @SuppressWarnings("unchecked")
-    public List<StudySession> getSessionsByUser(
-            String userId) {
+    public List<StudySession> getSessionsByUser(String userId) {
+        EntityManagerFactory emf = null;
+        EntityManager manager = null;
         try {
-            createManager();
+            emf = openFactory();
+            manager = emf.createEntityManager();
             Query query = manager.createQuery(
-                    "SELECT s " +
-                    "FROM StudySession s " +
-                    "WHERE s.user.userId = :userId " +
-                    "ORDER BY s.startTime DESC"
-            );
+                    "SELECT s FROM StudySession s WHERE s.user.userId = :userId ORDER BY s.startTime DESC");
             query.setParameter("userId", userId);
             return query.getResultList();
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         } finally {
-            closeManager();
+            close(emf, manager);
         }
     }
 
-    /**
-     * 特定の学習目標の学習履歴を取得する
-     */
     @SuppressWarnings("unchecked")
-    public List<StudySession> getSessionsByGoal(
-            int goalId) {
+    public List<StudySession> getSessionsByGoal(int goalId) {
+        EntityManagerFactory emf = null;
+        EntityManager manager = null;
         try {
-            createManager();
+            emf = openFactory();
+            manager = emf.createEntityManager();
             Query query = manager.createQuery(
-                    "SELECT s " +
-                    "FROM StudySession s " +
-                    "WHERE s.goal.goalId = :goalId " +
-                    "ORDER BY s.startTime DESC"
-            );
+                    "SELECT s FROM StudySession s WHERE s.goal.goalId = :goalId ORDER BY s.startTime DESC");
             query.setParameter("goalId", goalId);
             return query.getResultList();
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         } finally {
-            closeManager();
+            close(emf, manager);
         }
     }
 
-    /**
-     * ユーザーの総学習時間を取得する
-     */
-    public int getTotalStudyMinutes(
-            String userId) {
+    public int getTotalStudyMinutes(String userId) {
+        EntityManagerFactory emf = null;
+        EntityManager manager = null;
         try {
-            createManager();
+            emf = openFactory();
+            manager = emf.createEntityManager();
             Query query = manager.createQuery(
-                    "SELECT COALESCE(SUM(s.studyMinutes), 0) " +
-                    "FROM StudySession s " +
-                    "WHERE s.user.userId = :userId"
-            );
+                    "SELECT COALESCE(SUM(s.studyMinutes), 0) FROM StudySession s WHERE s.user.userId = :userId");
             query.setParameter("userId", userId);
-            Number result =
-                    (Number) query.getSingleResult();
-            return result.intValue();
+            return ((Number) query.getSingleResult()).intValue();
         } catch (Exception e) {
             e.printStackTrace();
             return 0;
         } finally {
-            closeManager();
+            close(emf, manager);
         }
     }
-    
+
     @SuppressWarnings("unchecked")
     public Integer getLatestGoalId(String userId, Long roomId) {
+        EntityManagerFactory emf = null;
+        EntityManager manager = null;
         try {
-            createManager();
+            emf = openFactory();
+            manager = emf.createEntityManager();
             Query query = manager.createQuery(
-                    "SELECT s.goal.goalId " +
-                    "FROM StudySession s " +
-                    "WHERE s.user.userId = :userId " +
-                    "AND s.room.roomId = :roomId " +
-                    "AND s.goal IS NOT NULL " +
-                    "ORDER BY s.startTime DESC"
-            );
+                    "SELECT s.goal.goalId FROM StudySession s "
+                    + "WHERE s.user.userId = :userId AND s.room.roomId = :roomId "
+                    + "AND s.goal IS NOT NULL ORDER BY s.startTime DESC");
             query.setParameter("userId", userId);
             query.setParameter("roomId", roomId);
             query.setMaxResults(1);
             List<Integer> result = query.getResultList();
-            if (result.isEmpty()) {
-                return null;
-            }
-            return result.get(0);
+            return result.isEmpty() ? null : result.get(0);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         } finally {
-            closeManager();
+            close(emf, manager);
         }
     }
 }
-

@@ -15,6 +15,7 @@
 <body>
 <div class="mobile-container">
 	<jsp:include page="includes/header.jsp" />
+	<jsp:include page="includes/asyncGoalModal.jsp" />
 	<div class="page">
 		<header class="page-header">
 			<h2 class="page-title">同期部屋選択</h2>
@@ -227,92 +228,7 @@
 		</div>
 		
 		
-		<!-- ================================= -->
-		<!-- Goal Selection Modal -->
-		<!-- ================================= -->
 		
-		<div id="goalModal" class="goal-modal">
-		    <!-- Background -->
-		    <div class="goal-modal-overlay"
-		         onclick="closeGoalModal()">
-		    </div>
-		    <!-- Modal -->
-		    <div class="goal-modal-content">
-		        <div class="goal-modal-header">
-		            <h2>学習目標を選択</h2>
-		            <button type="button"
-		                    class="goal-modal-close"
-		                    onclick="closeGoalModal()">
-		                ×
-		            </button>
-		        </div>
-		        <p class="goal-modal-description">
-		            この部屋で学習する目標を選択してください。
-		        </p>
-		        <form action="${pageContext.request.contextPath}/joinRoom"
-		              method="post" class="goal-selection-form" id="goalSelectionForm">
-		            <!-- 選択された部屋 -->
-		            <input type="hidden"
-		                   id="selectedRoomId"
-		                   name="roomId"
-		                   value="">
-		            <!-- ========================= -->
-		            <!-- Goal List -->
-		            <!-- ========================= -->
-		            <div class="goal-list">
-		                <c:choose>
-		                    <c:when test="${not empty goals}">
-		                        <c:forEach var="goal"
-		                                   items="${goals}">
-		                            <label class="goal-option">
-		                                <input type="radio"
-		                                       name="goalId"
-		                                       value="${goal.goalId}"
-		                                       required>
-		                                <div class="goal-option-content">
-		                                    <div class="goal-name">
-		                                        ${goal.goalName}
-		                                    </div>
-		                                    <div class="goal-time">
-		                                        目標時間：
-		                                        ${goal.studyDurationLabel}
-		                                    </div>
-		                                </div>
-		                            </label>
-		                        </c:forEach>
-		                    </c:when>
-		                    <c:otherwise>
-		                        <div class="no-goal-message">
-		                            <p>
-		                                学習目標が登録されていません。
-		                            </p>
-		                            <a href="${pageContext.request.contextPath}/history">
-		                                学習目標を登録する
-		                            </a>
-		                        </div>
-		                    </c:otherwise>
-		                </c:choose>
-		            </div>
-		
-		            <!-- ========================= -->
-		            <!-- Buttons -->
-		            <!-- ========================= -->
-		            <c:if test="${not empty goals}">
-		                <div class="goal-modal-actions">
-		                    <button type="button"
-		                            class="btn btn-secondary"
-		                            onclick="closeGoalModal()">
-		                        キャンセル
-		                    </button>
-		                    <button type="submit"
-		                            class="btn btn-primary">
-		                        この目標で入室
-		                    </button>
-		                </div>
-		            </c:if>
-		        </form>
-		    </div>
-		</div>
 	</div>
 </div>
 <script>
@@ -450,58 +366,11 @@ function updateRoomStatuses() {
 /* Run immediately */
 updateRoomStatuses();
 
-
 /* Update every second */
 setInterval(updateRoomStatuses, 1000);
-
-/* ============================
-Goal Selection Modal
-============================ */
-
-function openGoalModal(roomId="",roomType="sync") {
-    const modal = document.getElementById("goalModal");
-    const roomIdInput = document.getElementById("selectedRoomId");
-
-    if (!modal || !roomIdInput) {
-        return;
-    }
-
- // Set the destination based on the room type
-    if (roomType === "async") {
-        goalSelectionForm.action =
-            "${pageContext.request.contextPath}/joinAsyncRoom";
-        roomIdInput.disabled = true;
-    } else {
-        goalSelectionForm.action =
-            "${pageContext.request.contextPath}/joinRoom";
-        roomIdInput.disabled = false;
-    }
-
- 	// Set the room ID passed to this function
-    roomIdInput.value = roomId;
-
-    // Keep the room ID enabled so it gets submitted
-    roomIdInput.disabled = false;
-
-    goalSelectionForm
-    .querySelectorAll('input[name="goalId"]')
-    .forEach(input => {
-        input.checked = false;
-    });
-    
-    modal.classList.add("show");
-    document.body.classList.add("modal-open");
-}
-
-function closeGoalModal() {
-    const modal = document.getElementById("goalModal");
-
-    if (modal) {
-        modal.classList.remove("show");
-        document.body.classList.remove("modal-open");
-    }
-}	
-
 </script>
+
+<script src="${pageContext.request.contextPath}/resources/js/asyncGoalModal.js"></script>
+
 </body>
 </html>
